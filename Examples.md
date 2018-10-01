@@ -4,3 +4,21 @@
  - Generate Account struct.
  - Generate address from a public key.
  - Generate address from a private key.
+# types of requests
+
+### Account gets
+ - Get AccountInfo for an account.
+ - Get AccountsInfo for different accounts.
+ - Get confirmed transactions information.
+ - Get incoming transactions information.
+ - Get outgoing transactions information.
+ - Get unconfirmed transactions information.
+ - Get aggregate bonded transactions information.
+ - Get multisig account information.
+ - Get multisig account graph information.
+ 
+ ### Transaction gets
+ - Get transaction information of transactionId or hash.
+ - Get transaction information for a given set of transactionId or hash.
+ - Get transaction status of transactionId or hash..
+ - Get an array of transaction statuses for a given set of transactionId or hash.
