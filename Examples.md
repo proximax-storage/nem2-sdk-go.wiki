@@ -6,7 +6,7 @@
  - Generate address from a private key.
 # types of requests
 
-### [Account gets](https://github.com/proximax-storage/nem2-sdk-go/wiki/Examples%3A-Basic-Funtions)
+### [Account gets](https://github.com/proximax-storage/nem2-sdk-go/wiki/Examples%3A-Get-Account-info)
  - Get AccountInfo for an account.
  - Get AccountsInfo for different accounts.
  - Get confirmed transactions information.
@@ -17,7 +17,7 @@
  - Get multisig account information.
  - Get multisig account graph information.
  
- ### Transaction gets
+ ### [Transaction gets](https://github.com/proximax-storage/nem2-sdk-go/wiki/Examples%3A-Get-Transactions-info)
  - Get transaction information of transactionId or hash.
  - Get transaction information for a given set of transactionId or hash.
  - Get transaction status of transactionId or hash..
