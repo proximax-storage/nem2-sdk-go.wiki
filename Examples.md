@@ -1,5 +1,5 @@
 # Basic functions.
- - Generates new Keypair.
+ - [Generates new Keypair](https://github.com/proximax-storage/nem2-sdk-go/wiki/Examples%3A-Basic-Funtions).
  - Generates a Keypair from a private key.
  - Generate Account struct.
  - Generate address from a public key.
