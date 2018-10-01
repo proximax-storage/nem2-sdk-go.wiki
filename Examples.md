@@ -6,7 +6,7 @@
  - Generate address from a private key.
 # types of requests
 
-### Account gets
+### [Account gets](https://github.com/proximax-storage/nem2-sdk-go/wiki/Examples%3A-Basic-Funtions)
  - Get AccountInfo for an account.
  - Get AccountsInfo for different accounts.
  - Get confirmed transactions information.
