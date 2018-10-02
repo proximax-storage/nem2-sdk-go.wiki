@@ -61,12 +61,12 @@ import (
 )
 
 func main() {
-	pKey := "04dd376196603c44a19fd500492e5de12de9ed353de070a788cb21f210645613"
+	alicePrivateKey := "04dd376196603c44a19fd500492e5de12de9ed353de070a788cb21f210645613"
 
-	Account, _ := sdk.NewAccount(pKey, sdk.MijinTest)
+	aliceAccount, _ := sdk.NewAccount(alicePrivateKey, sdk.MijinTest)
 
-	fmt.Printf("Address:\t%v\n", Account.Address)
-	fmt.Printf("PrivateKey:\t%x\n", Account.KeyPair.PrivateKey.Raw)
-	fmt.Printf("PublicKey:\t%x", Account.KeyPair.PublicKey.Raw)
+	fmt.Printf("Address:\t%v\n", aliceAccount.Address)
+	fmt.Printf("PrivateKey:\t%x\n", aliceAccount.KeyPair.PrivateKey.Raw)
+	fmt.Printf("PublicKey:\t%x", aliceAccount.KeyPair.PublicKey.Raw)
 }
 ```
