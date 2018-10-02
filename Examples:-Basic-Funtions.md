@@ -17,7 +17,7 @@ func main() {
 }
 
 ```
-## Create an Address from a given public key.
+## Create an Address from a given public key. ##
 * The Address structure describes an public Address, NetworkType.
 * first param - A a public key in hex.
 * second param - A NetworkType:
@@ -43,7 +43,7 @@ func main() {
 	fmt.Printf("NetworkType:\t%v",Address.Type)
 }
 ```
-## Create an Account from a given private key.
+## Create an Account from a given private key. ##
 * The Account structure describes an account private key, public key and address.
 * first param - A a private key in hex.
 * second param - A NetworkType:
