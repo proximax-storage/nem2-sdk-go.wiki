@@ -41,4 +41,30 @@ func main() {
 	fmt.Printf("NetworkType:\t%v",Address.Type)
 }
 ```
-***
+## Create an Account from a given private key.
+* The Account structure describes an account private key, public key and address.
+* first param - A a private key in hex.
+* second param - A NetworkType:
+  * MainNet = Main net network.
+  * TestNet = Test net network.
+  * Mijin = Mijin net network.
+  * MijinTest= Mijin test net network.
+* Return - A Account struct
+```go
+package main
+
+import (
+	"fmt"
+	"github.com/proximax-storage/nem2-sdk-go/sdk"
+)
+
+func main() {
+	pKey := "04dd376196603c44a19fd500492e5de12de9ed353de070a788cb21f210645613"
+
+	Account, _ := sdk.NewAccount(pKey, sdk.MijinTest)
+
+	fmt.Printf("Address:\t%v\n", Account.Address)
+	fmt.Printf("PrivateKey:\t%x\n", Account.KeyPair.PrivateKey.Raw)
+	fmt.Printf("PublicKey:\t%x", Account.KeyPair.PublicKey.Raw)
+}
+```
