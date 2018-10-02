@@ -13,9 +13,11 @@ import (
 // Simple Account API request
 func main() {
 
-	pk := "04dd376196603c44a19fd500492e5de12de9ed353de070a788cb21f210645613"
+        networkType := sdk.MijinTest
 
-	address, _ := sdk.NewAddressFromPublicKey(pk, sdk.MijinTest)
+	alicePrivateKey := "814DA2775296E71D461CACA6CB8BF3D0485C522AAAD99C1681A9AE12C402188E"
+
+	aliceAddress, _ := sdk.NewAddressFromPublicKey(alicePrivateKey, networkType)
 
 	conf, err := sdk.LoadTestnetConfig("http://catapult.internal.proximax.io:3000")
 	if err != nil {
@@ -27,7 +29,7 @@ func main() {
 
 	// Get AccountInfo for an account.
 	// Param address - A Address struct.
-	accountInfo, resp, err := client.Account.GetAccountInfo(context.Background(), address)
+	accountInfo, resp, err := client.Account.GetAccountInfo(context.Background(), aliceAddress)
 	if err != nil {
 		fmt.Printf("Account.GetAccountInfo returned error: %s", err)
 		return
@@ -58,7 +60,7 @@ func main() {
 
 	carolPrivateKey := "04dd376196603c44a19fd500492e5de12de9ed353de070a788cb21f210645613"
 
-	conf, err := sdk.LoadTestnetConfig("http://192.168.10.38:3000")
+	conf, err := sdk.LoadTestnetConfig("http://catapult.internal.proximax.io:3000")
 	if err != nil {
 		panic(err)
 	}
