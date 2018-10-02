@@ -37,3 +37,8 @@ func main() {
 	fmt.Printf("%s\n\n", string(accountInfoJson))
 }
 ```
+## Get AccountsInfo for different accounts. ##
+
+```go
+
+```
