@@ -139,3 +139,9 @@ func main() {
 	fmt.Printf("%s\n\n", string(transactionsJson))
 }
 ```
+## Get incoming transactions information. ##
+   * Param PublicAccount - A PublicAccount struct
+   * Param opt - A AccountTransactionsOption struct
+```go
+
+```
