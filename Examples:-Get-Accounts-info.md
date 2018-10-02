@@ -1,5 +1,5 @@
 ## Get AccountInfo for an account. ##
-
+Returns AccountInfo for an account.
 ```go
 package main
 
@@ -92,6 +92,7 @@ func main() {
 }
 ```
 ## Get confirmed transactions information. ##
+Gets an array of confirmed transaction for which an account is signer or recipient.
 ```go
 package main
 
@@ -140,8 +141,17 @@ func main() {
 }
 ```
 ## Get incoming transactions information. ##
+Gets an array of transactions for which an account is the recipient.
+A transaction is said to be incoming regarding an account if the account is the recipient of a transaction.
    * Param PublicAccount - A PublicAccount struct
    * Param opt - A AccountTransactionsOption struct
 ```go
-
+incomingTransactions, resp, err := client.Account.IncomingTransactions(context.Background(), aliceAccount.PublicAccount, &opt )
+if err != nil {
+    fmt.Printf("Account.IncomingTransactions returned error: %s", err)
+    return
+}
+incomingTransactionsJson, _ := json.Marshal(incomingTransactions)
+fmt.Printf("Response Status Code == %d\n", resp.StatusCode)
+fmt.Printf("%s\n\n", string(incomingTransactionsJson))
 ```
