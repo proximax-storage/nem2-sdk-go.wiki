@@ -91,3 +91,51 @@ func main() {
 	fmt.Printf("%s\n\n", string(accountsInfoJson))
 }
 ```
+## Get confirmed transactions information. ##
+```go
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+	"github.com/proximax-storage/nem2-sdk-go/sdk"
+	"golang.org/x/net/context"
+)
+
+// Simple Account API request
+func main() {
+
+	networkType := sdk.MijinTest
+
+	alicePrivateKey := "0F3CC33190A49ABB32E7172E348EA927F975F8829107AAA3D6349BB10797D4F6"
+
+	aliceAccount, _ := sdk.NewAccount(alicePrivateKey, networkType)
+
+	conf, err := sdk.LoadTestnetConfig("http://192.168.10.38:3000")
+	if err != nil {
+		panic(err)
+	}
+
+	// Use the default http client
+	client := sdk.NewClient(nil, conf)
+
+	opt := sdk.AccountTransactionsOption{
+		// The number of transactions to return. Should be between 10 and 100, otherwise 10.
+		PageSize: 10,
+		// Identifier of the transaction after which we want the transactions to be returned. Eje: "5B2B0F61415CD864572BDA46".
+		Id:       "",
+	}
+
+	// Get confirmed transactions information.
+	// Param PublicAccount - A PublicAccount struct
+	// Param opt - A AccountTransactionsOption struct
+	transactions, resp, err := client.Account.Transactions(context.Background(), aliceAccount.PublicAccount, &opt )
+	if err != nil {
+		fmt.Printf("Account.Transactions returned error: %s", err)
+		return
+	}
+	transactionsJson, _ := json.Marshal(transactions)
+	fmt.Printf("Response Status Code == %d\n", resp.StatusCode)
+	fmt.Printf("%s\n\n", string(transactionsJson))
+}
+```
