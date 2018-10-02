@@ -186,3 +186,15 @@ unconfirmedTransactionsJson, _ := json.Marshal(unconfirmedTransactions)
 fmt.Printf("Response Status Code == %d\n", resp.StatusCode)
 fmt.Printf("%s\n\n", string(unconfirmedTransactionsJson))
 ```
+### Get multisig account information.
+  * Param aliceAddress - Address struct.
+```go
+getMultisigAccountInfo, resp, err := client.Account.GetMultisigAccountInfo(context.Background(), aliceAddress)
+if err != nil {
+    fmt.Printf("Account.GetMultisigAccountInfo returned error: %s", err)
+    return
+}
+getMultisigAccountInfoJson, _ := json.Marshal(getMultisigAccountInfo)
+fmt.Printf("Response Status Code == %d\n", resp.StatusCode)
+fmt.Printf("%s\n\n", string(getMultisigAccountInfoJson))
+```
