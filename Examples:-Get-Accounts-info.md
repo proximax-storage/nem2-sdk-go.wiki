@@ -1,4 +1,4 @@
-## Get AccountInfo for an account. ##
+### Get AccountInfo for an account.
 Returns AccountInfo for an account.
 ```go
 package main
@@ -39,7 +39,7 @@ func main() {
 	fmt.Printf("%s\n\n", string(accountInfoJson))
 }
 ```
-## Get AccountsInfo for different accounts. ##
+### Get AccountsInfo for different accounts.
 Returns AccountsInfo for different accounts.
 
 ```go
@@ -92,7 +92,7 @@ func main() {
 	fmt.Printf("%s\n\n", string(accountsInfoJson))
 }
 ```
-## Get confirmed transactions information. ##
+### Get confirmed transactions information.
 Gets an array of confirmed transaction for which an account is signer or recipient.
 ```go
 package main
@@ -141,7 +141,7 @@ func main() {
 	fmt.Printf("%s\n\n", string(transactionsJson))
 }
 ```
-## Get incoming transactions information. ##
+### Get incoming transactions information.
 - Gets an array of transactions for which an account is the recipient.
 A transaction is said to be incoming regarding an account if the account is the recipient of a transaction.
    * Param PublicAccount - A PublicAccount struct
@@ -156,7 +156,7 @@ incomingTransactionsJson, _ := json.Marshal(incomingTransactions)
 fmt.Printf("Response Status Code == %d\n", resp.StatusCode)
 fmt.Printf("%s\n\n", string(incomingTransactionsJson))
 ```
-## Get unconfirmed transactions information. ##
+### Get outgoing transactions information.
 - Gets an array of transactions for which an account is the sender.
 A transaction is said to be outgoing egarding an account if the account is the sender of a transaction.
    * Param PublicAccount - A PublicAccount struct
@@ -164,10 +164,25 @@ A transaction is said to be outgoing egarding an account if the account is the s
 ```go
 outgoingTransactions, resp, err := client.Account.OutgoingTransactions(context.Background(), aliceAccount.PublicAccount, &opt )
 if err != nil {
-    fmt.Printf("Account.IncomingTransactions returned error: %s", err)
+    fmt.Printf("Account.OutgoingTransactions returned error: %s", err)
 	return
 }
 outgoingTransactionsJson, _ := json.Marshal(outgoingTransactions)
 fmt.Printf("Response Status Code == %d\n", resp.StatusCode)
 fmt.Printf("%s\n\n", string(outgoingTransactionsJson))
+```
+### Get unconfirmed transactions information.
+- Gets the array of transactions for which an account is the sender or
+receiver and which have not yet been included in a block.
+  * Param PublicAccount - A PublicAccount struct
+  * Param opt - A AccountTransactionsOption struct
+```go
+unconfirmedTransactions, resp, err := client.Account.UnconfirmedTransactions(context.Background(), aliceAccount.PublicAccount, &opt )
+if err != nil {
+    fmt.Printf("Account.unconfirmedTransactions returned error: %s", err)
+	return
+}
+unconfirmedTransactionsJson, _ := json.Marshal(unconfirmedTransactions)
+fmt.Printf("Response Status Code == %d\n", resp.StatusCode)
+fmt.Printf("%s\n\n", string(unconfirmedTransactionsJson))
 ```
