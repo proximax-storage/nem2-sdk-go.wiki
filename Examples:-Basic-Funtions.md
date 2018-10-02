@@ -27,6 +27,8 @@ func main() {
   * MijinTest= Mijin test net network.
 * Return - A Account struct
 ```go
+package main
+
 import (
 	"fmt"
 	"github.com/proximax-storage/nem2-sdk-go/sdk"
