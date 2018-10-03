@@ -72,6 +72,7 @@ fmt.Printf("%s\n\n", string(getMosaicNamesJson))
 ### Get an array of MosaicInfo from mosaics created under provided namespace.
   * First parameter - A Namespace identifier.
   * Second parameter - A Identifier of the mosaic after which we want the transactions to be returned.
+if left empty, all the masaic related to the Namespace identifier will be returned.
   * Param 0 - The number of mosaics to return.
 ```go
 getMosaicsFromNamespace, resp, err := client.Mosaic.GetMosaicsFromNamespace(context.Background(), "84B3552D375FFA4B", "5B55E02EACCB7B00015DB6EC", 0)
