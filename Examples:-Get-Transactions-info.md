@@ -53,7 +53,7 @@ if err != nil {
 	return
 }
 fmt.Printf("Response Status Code == %d\n", resp.StatusCode)
-for _, tx := range getTransactions {
-	fmt.Printf("%s\n\n", tx.String())
+for _, txInfo := range getTransactions {
+	fmt.Printf("%s\n\n", txInfo.String())
 }
 ```
