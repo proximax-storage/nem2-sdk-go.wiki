@@ -13,11 +13,11 @@ import (
 // Simple Account API request
 func main() {
 
-        networkType := sdk.MijinTest
+	networkType := sdk.MijinTest
 
-	alicePrivateKey := "814DA2775296E71D461CACA6CB8BF3D0485C522AAAD99C1681A9AE12C402188E"
+	alicePublickey := "E17324EAF403B5FD747055ED3ED97CFD1000AF176FB9294C9424A2814D765A76"
 
-	aliceAddress, _ := sdk.NewAddressFromPublicKey(alicePrivateKey, networkType)
+	aliceAddress, _ := sdk.NewAddressFromPublicKey(alicePublickey, networkType)
 
 	conf, err := sdk.LoadTestnetConfig("http://catapult.internal.proximax.io:3000")
 	if err != nil {
@@ -34,7 +34,7 @@ func main() {
 		fmt.Printf("Account.GetAccountInfo returned error: %s", err)
 		return
 	}
-	accountInfoJson, _ := json.Marshal(accountInfo)
+	accountInfoJson, _ := json.MarshalIndent(accountInfo, " ", "")
 	fmt.Printf("Response Status Code == %d\n", resp.StatusCode)
 	fmt.Printf("%s\n\n", string(accountInfoJson))
 }
@@ -57,9 +57,9 @@ func main() {
 
 	networkType := sdk.MijinTest
 
-	alicePrivateKey := "814DA2775296E71D461CACA6CB8BF3D0485C522AAAD99C1681A9AE12C402188E"
+	alicePublicKey := "E17324EAF403B5FD747055ED3ED97CFD1000AF176FB9294C9424A2814D765A76"
 
-	carolPrivateKey := "04dd376196603c44a19fd500492e5de12de9ed353de070a788cb21f210645613"
+	carolPublicKey := "280F42F3898B79EB1E304D14F873186AC7D2401A787092D7BD1D2D34C6B182F9"
 
 	conf, err := sdk.LoadTestnetConfig("http://catapult.internal.proximax.io:3000")
 	if err != nil {
@@ -69,9 +69,9 @@ func main() {
 	// Use the default http client
 	client := sdk.NewClient(nil, conf)
 
-	aliceAddress, _ := sdk.NewAddressFromPublicKey(alicePrivateKey, networkType)
+	aliceAddress, _ := sdk.NewAddressFromPublicKey(alicePublicKey, networkType)
 
-	carolAddress, _ := sdk.NewAddressFromPublicKey(carolPrivateKey, networkType)
+	carolAddress, _ := sdk.NewAddressFromPublicKey(carolPublicKey, networkType)
 
 	var adds []*sdk.Address
 
