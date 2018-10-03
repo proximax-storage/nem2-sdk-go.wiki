@@ -1,1 +1,3 @@
-Developing
+### Get the current network type of the chain.
+```go
+```
