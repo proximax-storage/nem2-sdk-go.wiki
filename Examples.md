@@ -34,3 +34,12 @@
  - Get namespaces an account owns.
  - Get readable names for a set of namespaces.
  - Get an array of NamespaceInfo for a given set of addresses.
+
+### [BlockChain gets](https://github.com/proximax-storage/nem2-sdk-go/wiki/Examples%3A-Get-BlockChain-info)
+ - Get BlockInfo for a given block height.
+ - Get transactions from a block.
+ - Get the current height of the chain.
+ - Get the current score of the chain.
+ - Get an array of BlockInfo for a given block height and limit.
+### [Network gets](https://github.com/proximax-storage/nem2-sdk-go/wiki/Examples%3A-Get-Network-info)
+ - Get the current network type of the chain.
