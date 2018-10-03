@@ -18,7 +18,7 @@
  - Get multisig account graph information.
  
  ### [Transaction gets](https://github.com/proximax-storage/nem2-sdk-go/wiki/Examples%3A-Get-Transactions-info)
- - Get transaction information of transactionId or hash.
- - Get transaction information for a given set of transactionId or hash.
- - Get transaction status of transactionId or hash..
- - Get an array of transaction statuses for a given set of transactionId or hash.
+ - Get transaction information of transactionId or transactionHash.
+ - Get transaction information for a given set of transactionId or transactionHash.
+ - Get transaction status of transactionId or transactionHash.
+ - Get an array of transaction statuses for a given set of transactionId or transactionHash.
