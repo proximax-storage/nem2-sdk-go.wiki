@@ -1,7 +1,7 @@
 ### Get transaction information of transactionId or transactionHash.
   * Param transactionId or transactionHash.
-  * Example transactionId: "5BB4D6E2415CD84B7971BBAA"
-  * Example transactionHash: "C95B61BF128BF8D7ED12B997197F2CC220BF33A19BBCF10C67B22086BED85ED6"
+  * Example Id: "5BB4D6E2415CD84B7971BBAA"
+  * Example Hash: "C95B61BF128BF8D7ED12B997197F2CC220BF33A19BBCF10C67B22086BED85ED6"
 ```go
 package main
 
