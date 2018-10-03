@@ -36,6 +36,20 @@ func main() {
 }
 ```
 ### Get information for a set of mosaics.
+  * Param mosaics - A MosaicIds struct.
 ```go
+var mosaics sdk.MosaicIds
+// Append attachment into Mosaics
+mosaics.MosaicIds = append(mosaics.MosaicIds, "D525AD41D95FCF29")
+// Append attachment into Mosaics
+mosaics.MosaicIds = append(mosaics.MosaicIds, "D525AD41D95FCF28")
 
+getMosaics, resp, err := client.Mosaic.GetMosaics(context.Background(), mosaics)
+if err != nil {
+	fmt.Printf("Mosaic.GetMosaics returned error: %s", err)
+	return
+}
+getMosaicsJson, _ := json.MarshalIndent(getMosaics, "", " ")
+fmt.Printf("Response Status Code == %d\n", resp.StatusCode)
+fmt.Printf("%s\n\n", string(getMosaicsJson))
 ```
