@@ -17,8 +17,20 @@
  - Get multisig account information.
  - Get multisig account graph information.
  
- ### [Transaction gets](https://github.com/proximax-storage/nem2-sdk-go/wiki/Examples%3A-Get-Transactions-info)
+### [Transaction gets](https://github.com/proximax-storage/nem2-sdk-go/wiki/Examples%3A-Get-Transactions-info)
  - Get transaction information of transactionId or transactionHash.
  - Get transaction information for a given set of transactionId or transactionHash.
  - Get transaction status of transactionId or transactionHash.
  - Get an array of transaction statuses for a given set of transactionId or transactionHash.
+
+### [Mosaic gets](https://github.com/proximax-storage/nem2-sdk-go/wiki/Examples%3A-Get-Mosaic-info)
+ - Get mosaic information.
+ - Get information for a set of mosaics.
+ - Get readable names for a set of mosaics.
+ - Get an array of MosaicInfo from mosaics created under provided namespace.
+
+### [Namespace gets](https://github.com/proximax-storage/nem2-sdk-go/wiki/Examples%3A-Get-Mosaic-info)
+ - Get namespace information.
+ - Get namespaces an account owns.
+ - Get readable names for a set of namespaces.
+ - Get an array of NamespaceInfo for a given set of addresses.
