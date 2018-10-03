@@ -169,9 +169,10 @@ if err != nil {
     fmt.Printf("Account.OutgoingTransactions returned error: %s", err)
 	return
 }
-outgoingTransactionsJson, _ := json.Marshal(outgoingTransactions)
 fmt.Printf("Response Status Code == %d\n", resp.StatusCode)
-fmt.Printf("%s\n\n", string(outgoingTransactionsJson))
+for _, t := range outgoingTransactions {
+    fmt.Printf("%s\n\n", t.String())
+}
 ```
 ### Get unconfirmed transactions information.
 - Gets the array of transactions for which an account is the sender or
@@ -184,9 +185,10 @@ if err != nil {
     fmt.Printf("Account.unconfirmedTransactions returned error: %s", err)
 	return
 }
-unconfirmedTransactionsJson, _ := json.Marshal(unconfirmedTransactions)
 fmt.Printf("Response Status Code == %d\n", resp.StatusCode)
-fmt.Printf("%s\n\n", string(unconfirmedTransactionsJson))
+for _, t := range unconfirmedTransactions {
+    fmt.Printf("%s\n\n", t.String())
+}
 ```
 ### Get multisig account information.
   * Param aliceAddress - Address struct.
