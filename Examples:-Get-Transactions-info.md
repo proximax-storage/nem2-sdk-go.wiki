@@ -11,7 +11,7 @@ import (
 	"golang.org/x/net/context"
 )
 
-// Simple Account API request
+// Simple Transaction API request
 func main() {
 
 	conf, err := sdk.LoadTestnetConfig("http://catapult.internal.proximax.io:3000")
