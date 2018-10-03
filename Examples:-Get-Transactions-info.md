@@ -28,7 +28,7 @@ func main() {
 	// Example transactionHash: "C95B61BF128BF8D7ED12B997197F2CC220BF33A19BBCF10C67B22086BED85ED6"
 	getTransaction, resp, err := client.Transaction.GetTransaction(context.Background(), "5BB4D6E2415CD84B7971BBAA")
 	if err != nil {
-		fmt.Printf("Account.GetTransaction returned error: %s", err)
+		fmt.Printf("Transaction.GetTransaction returned error: %s", err)
 		return
 	}
 	fmt.Printf("Response Status Code == %d\n", resp.StatusCode)
@@ -49,7 +49,7 @@ TxHash = append(TxHash, "463FDEC912FC4BA3D84FEC31E8293FAE6D142FC271A71E464FDA563
 
 getTransactions, resp, err := client.Transaction.GetTransactions(context.Background(), TxHash)
 if err != nil {
-	fmt.Printf("Account.GetTransactions returned error: %s", err)
+	fmt.Printf("Transaction.GetTransactions returned error: %s", err)
 	return
 }
 fmt.Printf("Response Status Code == %d\n", resp.StatusCode)
@@ -63,7 +63,7 @@ for _, txInfo := range getTransactions {
 ```go
 getTransactionStatus, resp, err := client.Transaction.GetTransactionStatus(context.Background(), "C95B61BF128BF8D7ED12B997197F2CC220BF33A19BBCF10C67B22086BED85ED6")
 if err != nil {
-	fmt.Printf("Account.GetTransactionStatus returned error: %s", err)
+	fmt.Printf("Transaction.GetTransactionStatus returned error: %s", err)
 	return
 }
 fmt.Printf("Response Status Code == %d\n", resp.StatusCode)
@@ -82,7 +82,7 @@ TxHash = append(TxHash, "463FDEC912FC4BA3D84FEC31E8293FAE6D142FC271A71E464FDA563
 
 getTransactionStatuses, resp, err := client.Transaction.GetTransactionStatuses(context.Background(), TxHash)
 if err != nil {
-	fmt.Printf("Account.GetTransactionStatuses returned error: %s", err)
+	fmt.Printf("Transaction.GetTransactionStatuses returned error: %s", err)
 	return
 }
 fmt.Printf("Response Status Code == %d\n", resp.StatusCode)
