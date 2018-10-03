@@ -35,3 +35,7 @@ func main() {
 	fmt.Printf("%s\n\n", string(getMosaicJson))
 }
 ```
+### Get information for a set of mosaics.
+```go
+
+```
