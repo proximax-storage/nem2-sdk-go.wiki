@@ -40,21 +40,20 @@ func main() {
   * Example transactionId: "5BB4D6E2415CD84B7971BBAA"
   * Example transactionhash: "C95B61BF128BF8D7ED12B997197F2CC220BF33A19BBCF10C67B22086BED85ED6"
 ```go
-	var TxId []string
+var TxHash []string
 
-	// Append attachment into transactionhash
-	TxId = append(TxId, "C95B61BF128BF8D7ED12B997197F2CC220BF33A19BBCF10C67B22086BED85ED6")
-	// Append attachment into transactionhash
-	TxId = append(TxId, "463FDEC912FC4BA3D84FEC31E8293FAE6D142FC271A71E464FDA563F056A6151")
+// Append attachment into transactionhash
+TxHash = append(TxHash, "C95B61BF128BF8D7ED12B997197F2CC220BF33A19BBCF10C67B22086BED85ED6")
+// Append attachment into transactionhash
+TxHash = append(TxHash, "463FDEC912FC4BA3D84FEC31E8293FAE6D142FC271A71E464FDA563F056A6151")
 
-
-	getTransactions, resp, err := client.Transaction.GetTransactions(context.Background(), TxId)
-	if err != nil {
-		fmt.Printf("Account.GetTransactions returned error: %s", err)
-		return
-	}
-	fmt.Printf("Response Status Code == %d\n", resp.StatusCode)
-	for _, tx := range getTransactions {
-		fmt.Printf("%s\n\n", tx.String())
-	}
+getTransactions, resp, err := client.Transaction.GetTransactions(context.Background(), TxHash)
+if err != nil {
+	fmt.Printf("Account.GetTransactions returned error: %s", err)
+	return
+}
+fmt.Printf("Response Status Code == %d\n", resp.StatusCode)
+for _, tx := range getTransactions {
+	fmt.Printf("%s\n\n", tx.String())
+}
 ```
