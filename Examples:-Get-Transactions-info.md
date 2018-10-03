@@ -1,7 +1,7 @@
 ### Get transaction information of transactionId or transactionHash.
   * Param transactionId or transactionHash.
-  * Example Id: "5BB4D6E2415CD84B7971BBAA"
-  * Example Hash: "C95B61BF128BF8D7ED12B997197F2CC220BF33A19BBCF10C67B22086BED85ED6"
+  * Example transactionId: "5BB4D6E2415CD84B7971BBAA"
+  * Example transactionHash: "C95B61BF128BF8D7ED12B997197F2CC220BF33A19BBCF10C67B22086BED85ED6"
 ```go
 package main
 
@@ -36,15 +36,15 @@ func main() {
 }
 ```
 ### Get transaction information for a given set of transactionId or transactionHash.
-  * Param transactionId or transactionhash.
+  * Param transactionId or transactionHash.
   * Example transactionId: "5BB4D6E2415CD84B7971BBAA"
-  * Example transactionhash: "C95B61BF128BF8D7ED12B997197F2CC220BF33A19BBCF10C67B22086BED85ED6"
+  * Example transactionHash: "C95B61BF128BF8D7ED12B997197F2CC220BF33A19BBCF10C67B22086BED85ED6"
 ```go
 var TxHash []string
 
-// Append attachment into transactionhash
+// Append attachment into transactionHash
 TxHash = append(TxHash, "C95B61BF128BF8D7ED12B997197F2CC220BF33A19BBCF10C67B22086BED85ED6")
-// Append attachment into transactionhash
+// Append attachment into transactionHash
 TxHash = append(TxHash, "463FDEC912FC4BA3D84FEC31E8293FAE6D142FC271A71E464FDA563F056A6151")
 
 getTransactions, resp, err := client.Transaction.GetTransactions(context.Background(), TxHash)
@@ -57,21 +57,27 @@ for _, txInfo := range getTransactions {
 	fmt.Printf("%s\n\n", txInfo.String())
 }
 ```
-### Get transaction status of transactionId or transactionHash.
-  * Param transactionId or transactionhash.
-  * Example transactionId: "5BB4D6E2415CD84B7971BBAA"
-  * Example transactionhash: "C95B61BF128BF8D7ED12B997197F2CC220BF33A19BBCF10C67B22086BED85ED6"
+### Get transaction status of transactionHash.
+  * Param transactionHash.
+  * Example transactionHash: "C95B61BF128BF8D7ED12B997197F2CC220BF33A19BBCF10C67B22086BED85ED6"
 ```go
+getTransactionStatus, resp, err := client.Transaction.GetTransactionStatus(context.Background(), "C95B61BF128BF8D7ED12B997197F2CC220BF33A19BBCF10C67B22086BED85ED6")
+if err != nil {
+	fmt.Printf("Account.GetTransactionStatus returned error: %s", err)
+	return
+}
+fmt.Printf("Response Status Code == %d\n", resp.StatusCode)
+fmt.Printf("%s\n\n", getTransactionStatus.String())
 ```
 ### Get an array of transaction statuses for a given set of transactionHash.
-  * Param transactionhash.
-  * Example transactionhash: "C95B61BF128BF8D7ED12B997197F2CC220BF33A19BBCF10C67B22086BED85ED6"
+  * Param transactionHash.
+  * Example transactionHash: "C95B61BF128BF8D7ED12B997197F2CC220BF33A19BBCF10C67B22086BED85ED6"
 ```go
 var TxHash []string
 
-// Append attachment into transactionhash
+// Append attachment into transactionHash
 TxHash = append(TxHash, "C95B61BF128BF8D7ED12B997197F2CC220BF33A19BBCF10C67B22086BED85ED6")
-// Append attachment into transactionhash
+// Append attachment into transactionHash
 TxHash = append(TxHash, "463FDEC912FC4BA3D84FEC31E8293FAE6D142FC271A71E464FDA563F056A6151")
 
 getTransactionStatuses, resp, err := client.Transaction.GetTransactionStatuses(context.Background(), TxHash)
