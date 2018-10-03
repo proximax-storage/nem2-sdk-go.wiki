@@ -136,9 +136,10 @@ func main() {
 		fmt.Printf("Account.Transactions returned error: %s", err)
 		return
 	}
-	transactionsJson, _ := json.Marshal(transactions)
 	fmt.Printf("Response Status Code == %d\n", resp.StatusCode)
-	fmt.Printf("%s\n\n", string(transactionsJson))
+	for _, t := range transactions {
+		fmt.Printf("%s\n\n", t.String())
+	}
 }
 ```
 ### Get incoming transactions information.
