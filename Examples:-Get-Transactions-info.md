@@ -1,5 +1,5 @@
-### Get transaction information of transactionId or hash.
-Get transaction information for a given set of transactionId or hash.
+### Get transaction information of transactionId or transactionHash.
+Get transaction information for a given set of transactionId or transactionHash.
 ```go
 package main
 
@@ -20,7 +20,7 @@ func main() {
 	// Use the default http client
 	client := sdk.NewClient(nil, conf)
 
-	// Get transaction information for a given set of transactionId or hash.
+	// Get transaction information for a given set of transactionId or transactionHash.
 	// Param Hash - transactionId or transactionHash.
 	// Example transactionId: "5BB4D6E2415CD84B7971BBAA"
 	// Example transactionHash: "C95B61BF128BF8D7ED12B997197F2CC220BF33A19BBCF10C67B22086BED85ED6"
