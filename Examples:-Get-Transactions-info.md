@@ -12,7 +12,7 @@ import (
 // Simple Account API request
 func main() {
 
-	conf, err := sdk.LoadTestnetConfig("http://192.168.10.38:3000")
+	conf, err := sdk.LoadTestnetConfig("http://catapult.internal.proximax.io:3000")
 	if err != nil {
 		panic(err)
 	}
