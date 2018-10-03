@@ -153,9 +153,10 @@ if err != nil {
     fmt.Printf("Account.IncomingTransactions returned error: %s", err)
     return
 }
-incomingTransactionsJson, _ := json.Marshal(incomingTransactions)
 fmt.Printf("Response Status Code == %d\n", resp.StatusCode)
-fmt.Printf("%s\n\n", string(incomingTransactionsJson))
+for _, t := range incomingTransactions {
+    fmt.Printf("%s\n\n", t.String())
+}
 ```
 ### Get outgoing transactions information.
 - Gets an array of transactions for which an account is the sender.
