@@ -91,7 +91,27 @@ Register namespace transaction is used to create and re-rental a namespace or su
 * **Parent namespace**
   * If it is a subdomain, a reference to parent namespace name is required.
 ```go
+rootNamespace, err := sdk.NewRegisterRootNamespaceTransaction(
+	sdk.NewDeadline(time.Hour*1),
+	"yaracuy",
+	big.NewInt(10000),
+	networkType,
+)
 
+// Sign transaction
+stx, err := acc.Sign(rootNamespace)
+if err != nil {
+	panic(fmt.Errorf("RegisterRootNamespaceTransaction signing returned error: %s", err))
+}
+// Announce transaction
+restTx, resp, err := client.Transaction.Announce(context.Background(), stx)
+if err != nil {
+	panic(err)
+}
+fmt.Printf("%s\n", restTx)
+fmt.Printf("Response Status Code == %d\n\n", resp.StatusCode)
+fmt.Printf("Hash: \t\t%v\n", stx.Hash)
+fmt.Printf("Signer: \t%X\n", acc.KeyPair.PublicKey.Raw)
 ```
 ### Mosaic definition transaction
 Mosaic definition transaction is used to create a new mosaic.
