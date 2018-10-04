@@ -69,5 +69,30 @@ getNamespaceNamesJson, _ := json.MarshalIndent(getNamespaceNames, "", " ")
 fmt.Printf("%s\n\n", string(getNamespaceNamesJson))
 ```
 ### Get an array of NamespaceInfo for a given set of addresses.
+  * Param adds - A Addresses type.
+  * Param dsid - Identifier of the namespace after which we want the transactions to be returned.
+  * Param 0 - The number of namespaces to return.
 ```go
+var Addresses []*sdk.Address
+
+aliceAddress := &sdk.Address{Type: sdk.MijinTest, Address: "SCFWMP2M2HP43KJYGOBDVQ3SKX3Q6HFH6HZZ6DNR"}
+
+carolAddress := &sdk.Address{Type: sdk.MijinTest, Address: "SAUUKSFBYHI57KTEXQNJWHOKXITF7T4BXON3GVTJ"}
+
+Addresses = append(Addresses, aliceAddress)
+
+Addresses = append(Addresses, carolAddress)
+
+adds := &sdk.Addresses{
+	List: Addresses,
+}
+
+getNamespacesFromAccounts, resp, err := client.Namespace.GetNamespacesFromAccounts(context.Background(), adds, "", 0)
+if err != nil {
+	fmt.Printf("Namespace.getNamespacesFromAccounts returned error: %s", err)
+	return
+}
+fmt.Printf("Response Status Code == %d\n", resp.StatusCode)
+getNamespacesFromAccountsJson, _ := json.MarshalIndent(getNamespacesFromAccounts, "", " ")
+fmt.Printf("%s\n\n", string(getNamespacesFromAccountsJson))
 ```
