@@ -1,4 +1,13 @@
 ### Transfer Transaction
+Transfer transaction is used to send assets between two accounts. It can hold a message of length 1024.
+* Following parameters are required:
+  * **Recipient**
+    The address of the recipient account.
+  * **Mosaics**
+    The array of mosaic to be sent.
+  * **Message**
+    The transaction message of 1024 characters.
+
 ```go
 package main
 
@@ -9,40 +18,63 @@ import (
 	"time"
 )
 
+const (
+	// Catapult-api-rest server.
+	host = "http://catapult.internal.proximax.io:3000"
+
+	// Types of network.
+	// MainNet:   104
+	// TestNet:   152
+	// Mijin:     96
+	// MijinTest: 144
+	networkType = sdk.MijinTest
+
+	// A valid private key.
+	privateKey = "5D9513282B65A12A1B68DCB67DB64245721F7AE7822BE441FE813173803C512C"
+)
+
 func main() {
 
-	host := "http://catapult.internal.proximax.io:3000"
-
+	// Testnet config default
 	conf, err := sdk.LoadTestnetConfig(host)
 	if err != nil {
 		panic(err)
 	}
 
-	p, err := sdk.NewAccount("0F3CC33190A49ABB32E7172E348EA927F975F8829107AAA3D6349BB10797D4F6", sdk.MijinTest)
+	// Create an account from a private key
+	acc, err := sdk.NewAccount(privateKey, networkType)
 
 	// Use the default http client
 	client := sdk.NewClient(nil, conf)
 
+	// Create a new transfer type transaction
 	ttx, err := sdk.NewTransferTransaction(
+		// The maximum amount of time to include the transaction in the blockchain.
 		sdk.NewDeadline(time.Hour*1),
-		sdk.NewAddress("SBILTA367K2LX2FEXG5TFWAS7GEFYAGY7QLFBYKC", sdk.MijinTest),
+		// The address of the recipient account.
+		sdk.NewAddress("SBILTA367K2LX2FEXG5TFWAS7GEFYAGY7QLFBYKC", networkType),
+		// The array of mosaic to be sent.
 		sdk.Mosaics{sdk.Xem(10000000)},
+		// The transaction message of 1024 characters.
 		sdk.NewPlainMessage(""),
-		sdk.MijinTest,
+		networkType,
 	)
 
-	stx, err := p.Sign(ttx)
+	// Sign transaction
+	stx, err := acc.Sign(ttx)
 	if err != nil {
 		panic(fmt.Errorf("TransaferTransaction signing returned error: %s", err))
 	}
 
-	// Get the chain height
+	// Announce transaction
 	restTx, resp, err := client.Transaction.Announce(context.Background(), stx)
 	if err != nil {
 		panic(err)
 	}
-	fmt.Printf("Response Status Code == %d\n", resp.StatusCode)
-	fmt.Println("Transaction Hash:", stx.Hash)
-	fmt.Printf("%s\n\n", restTx)
+	fmt.Printf("%s\n", restTx)
+	fmt.Printf("Response Status Code == %d\n\n", resp.StatusCode)
+	fmt.Printf("Hash: \t\t%v\n", stx.Hash)
+	fmt.Printf("Signer: \t%X\n", acc.KeyPair.PublicKey.Raw)
 }
 ```
+#### Note: the connections to the server api are asynchronous and do not return the status of the transaction, to know the status you must use the websocket module of nem2-sdk-go.
