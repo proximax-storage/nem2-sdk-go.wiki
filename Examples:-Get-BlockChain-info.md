@@ -1,5 +1,38 @@
 ### Get BlockInfo for a given block height.
+  * Param height - Block height
 ```go
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+	"github.com/proximax-storage/nem2-sdk-go/sdk"
+	"golang.org/x/net/context"
+	"math/big"
+)
+
+// Simple Blockchain API request
+func main() {
+
+	conf, err := sdk.LoadTestnetConfig("http://catapult.isarq.com:3000")
+	if err != nil {
+		panic(err)
+	}
+
+	// Use the default http client
+	client := sdk.NewClient(nil, conf)
+
+	height := big.NewInt(1)
+
+	getBlockByHeight, resp, err := client.Blockchain.GetBlockByHeight(context.Background(), height)
+	if err != nil {
+		fmt.Printf("Blockchain.GetBlockByHeight returned error: %s", err)
+		return
+	}
+	fmt.Printf("Response Status Code == %d\n", resp.StatusCode)
+	getBlockByHeightJson, _ := json.MarshalIndent(getBlockByHeight, "", " ")
+	fmt.Printf("%s\n\n", string(getBlockByHeightJson))
+}
 ```
 ### Get transactions from a block.
 ```go
