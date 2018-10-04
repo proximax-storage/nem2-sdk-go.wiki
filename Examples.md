@@ -40,6 +40,7 @@
  - Get transactions from a block.
  - Get the current height of the chain.
  - Get the current score of the chain.
+ - Get the storage information.
  - Get an array of BlockInfo for a given block height and limit.
 ### [Network gets](https://github.com/proximax-storage/nem2-sdk-go/wiki/Examples%3A-Get-Network-info)
  - Get the current network type of the chain.
