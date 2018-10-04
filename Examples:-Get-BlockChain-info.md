@@ -14,7 +14,7 @@ import (
 // Simple Blockchain API request
 func main() {
 
-	conf, err := sdk.LoadTestnetConfig("http://catapult.isarq.com:3000")
+	conf, err := sdk.LoadTestnetConfig("http://catapult.internal.proximax.io:3000")
 	if err != nil {
 		panic(err)
 	}
@@ -35,7 +35,17 @@ func main() {
 }
 ```
 ### Get transactions from a block.
+  * Param 1 - Block height
 ```go
+height := big.NewInt(1)
+
+getBlockTransactions, resp, err := client.Blockchain.GetBlockTransactions(context.Background(), height)
+if err != nil {
+	fmt.Printf("Blockchain.GetBlockTransactions returned error: %s", err)
+	return
+}
+fmt.Printf("Response Status Code == %d\n", resp.StatusCode)
+fmt.Printf("%s\n\n", getBlockTransactions)
 ```
 ### Get the current height of the chain.
 ```go
