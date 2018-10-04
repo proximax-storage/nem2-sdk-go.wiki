@@ -35,7 +35,7 @@ func main() {
 }
 ```
 ### Get transactions from a block.
-  * Param 1 - Block height
+  * Param height - Block height
 ```go
 height := big.NewInt(1)
 
@@ -49,10 +49,36 @@ fmt.Printf("%s\n\n", getBlockTransactions)
 ```
 ### Get the current height of the chain.
 ```go
+getBlockchainHeight, resp, err := client.Blockchain.GetBlockchainHeight(context.Background())
+if err != nil {
+	fmt.Printf("Blockchain.GetBlockchainHeight returned error: %s", err)
+	return
+}
+fmt.Printf("Response Status Code == %d\n", resp.StatusCode)
+fmt.Printf("%s\n\n", getBlockchainHeight)
 ```
 ### Get the current score of the chain.
 ```go
+getBlockchainScore, resp, err := client.Blockchain.GetBlockchainScore(context.Background())
+if err != nil {
+	fmt.Printf("Blockchain.GetBlockchainScore returned error: %s", err)
+	return
+}
+fmt.Printf("Response Status Code == %d\n", resp.StatusCode)
+fmt.Printf("%s\n\n", getBlockchainScore)
 ```
 ### Get an array of BlockInfo for a given block height and limit.
+  * Param height - Block height
+  * Param limit - Number of following blocks to be returned.
 ```go
+height := big.NewInt(1)
+limit :=  big.NewInt(100)
+
+getBlockchainInfo, resp, err := client.Blockchain.GetBlockchainInfo(context.Background(), height, limit)
+if err != nil {
+	fmt.Printf("Blockchain.GetBlockchainInfo returned error: %s", err)
+	return
+}
+fmt.Printf("Response Status Code == %d\n", resp.StatusCode)
+fmt.Printf("%s\n\n", getBlockchainInfo)
 ```
