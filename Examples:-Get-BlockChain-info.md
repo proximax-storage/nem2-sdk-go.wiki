@@ -82,3 +82,15 @@ if err != nil {
 fmt.Printf("Response Status Code == %d\n", resp.StatusCode)
 fmt.Printf("%s\n\n", getBlockchainInfo)
 ```
+### Get the storage information.
+```go
+getBlockchainStorage, resp, err := client.Blockchain.GetBlockchainStorage(context.Background())
+if err != nil {
+	fmt.Printf("Blockchain.GetBlockchainStorage returned error: %s", err)
+	return
+}
+fmt.Printf("Response Status Code == %d\n", resp.StatusCode)
+getBlockchainStorageJson, _ := jsoniter.MarshalIndent(getBlockchainStorage, "", " ")
+fmt.Printf("%s\n\n", getBlockchainStorageJson)
+}
+```
