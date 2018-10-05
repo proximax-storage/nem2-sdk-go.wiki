@@ -8,4 +8,6 @@ Once a transaction is initiated, it is still unconfirmed and thus not yet accept
   * Register namespace transaction is used to create and re-rental a namespace or subnamespace.
 ### [Mosaic definition transaction](https://github.com/proximax-storage/nem2-sdk-go/wiki/Mosaic-definition-transaction)
   * Mosaic definition transaction is used to create a new mosaic.
+### [Mosaic supply change transaction](https://github.com/proximax-storage/nem2-sdk-go/wiki/Mosaic-supply-change-transaction)
+  * Mosaic supply change transaction is used to assign supply to a mosaic.
 #### Note: the connections to the server api are asynchronous and do not return the status of the transaction, to know the status you must use the websocket module of nem2-sdk-go.
