@@ -1,7 +1,6 @@
 ### Mosaic definition transaction
  Before a mosaic can be created or transferred, a corresponding definition of the mosaic has to be created and published to the network.
-This is done via a mosaic definition transaction.
-
+ - **This is done via a mosaic definition transaction.**
  * Following parameters are required: 
    * **Name**
      * Name of the mosaic, up to a size limit of 64 characters; must be unique under the domain name.
