@@ -11,6 +11,16 @@
     * [Get BlockChain info](https://github.com/proximax-storage/nem2-sdk-go/wiki/Examples%3A-Get-BlockChain-info)
     * [Get Network info](https://github.com/proximax-storage/nem2-sdk-go/wiki/Examples%3A-Get-Network-info)
     * [Announces a transaction](https://github.com/proximax-storage/nem2-sdk-go/wiki/Examples%3A-Announces-a-transaction)
+      * Transfer Transaction.
+      * Register namespace transaction.
+      * Mosaic definition transaction.
+      * Mosaic supply change transaction.
+      * Modify multisig account transaction.
+      * Aggregate transaction.
+      * Cosignature transaction.
+      * Lock funds transaction.
+      * Secret lock transaction.
+      * Secret proof transaction.
     * [Announces an aggregate bonded transaction](https://github.com/proximax-storage/nem2-sdk-go/wiki/Examples%3A-Announces-an-aggregate-bonded-transaction)
     * [Announces a cosignature transaction](https://github.com/proximax-storage/nem2-sdk-go/wiki/Examples%3A-Announces-a-cosignature-transaction)
   * [Roadmap](https://github.com/proximax-storage/nem2-sdk-go/wiki/Roadmap)
