@@ -50,3 +50,9 @@
 ### [Register namespace transaction](https://github.com/proximax-storage/nem2-sdk-go/wiki/Register-namespace-transaction)
  - Create a root namespace
  - Create a sub namespace
+### [Mosaic definition transaction](https://github.com/proximax-storage/nem2-sdk-go/wiki/Mosaic-definition-transaction)
+ - Create a mosaic definition transaction
+### [Mosaic supply change transaction](https://github.com/proximax-storage/nem2-sdk-go/wiki/Mosaic-supply-change-transaction)
+ - Create a mosaic supply change transaction
+### [Modify multisig account transaction](https://github.com/proximax-storage/nem2-sdk-go/wiki/Modify-multisig-account-transaction)
+ - Create a modify multisig account transaction
