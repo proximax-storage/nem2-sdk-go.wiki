@@ -44,3 +44,9 @@
  - Get an array of BlockInfo for a given block height and limit.
 ### [Network gets](https://github.com/proximax-storage/nem2-sdk-go/wiki/Examples%3A-Get-Network-info)
  - Get the current network type of the chain.
+## Announces a transaction
+### [Transfer Transaction](https://github.com/proximax-storage/nem2-sdk-go/wiki/Transfer-Transaction)
+ - Create a transfer transaction
+### [Register namespace transaction](https://github.com/proximax-storage/nem2-sdk-go/wiki/Register-namespace-transaction)
+ - Create a root namespace
+ - Create a sub namespace
