@@ -11,7 +11,7 @@
   * [Get BlockChain info](https://github.com/proximax-storage/nem2-sdk-go/wiki/Examples%3A-Get-BlockChain-info)
   * [Get Network info](https://github.com/proximax-storage/nem2-sdk-go/wiki/Examples%3A-Get-Network-info)
   * [Announces a transaction](https://github.com/proximax-storage/nem2-sdk-go/wiki/Examples%3A-Announces-a-transaction)
-    * Transfer Transaction.
+    * [Transfer Transaction.](https://github.com/proximax-storage/nem2-sdk-go/wiki/Examples%3A-Announces-a-transaction%3Transfer Transaction)
     * Register namespace transaction.
     * Mosaic definition transaction.
     * Mosaic supply change transaction.
