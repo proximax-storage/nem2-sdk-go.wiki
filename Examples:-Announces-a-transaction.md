@@ -6,5 +6,6 @@ Once a transaction is initiated, it is still unconfirmed and thus not yet accept
   * Transfer transaction is used to send assets between two accounts. It can hold a message of length 1024.
 ### [Register namespace transaction](https://github.com/proximax-storage/nem2-sdk-go/wiki/Register-namespace-transaction)
   * Register namespace transaction is used to create and re-rental a namespace or subnamespace.
-
+### [Mosaic definition transaction](https://github.com/proximax-storage/nem2-sdk-go/wiki/Mosaic-definition-transaction)
+  * Mosaic definition transaction is used to create a new mosaic.
 #### Note: the connections to the server api are asynchronous and do not return the status of the transaction, to know the status you must use the websocket module of nem2-sdk-go.
