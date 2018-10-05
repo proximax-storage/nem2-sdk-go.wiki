@@ -40,3 +40,5 @@ fmt.Printf("Response Status Code == %d\n\n", resp.StatusCode)
 fmt.Printf("Hash: \t\t%v\n", stx.Hash)
 fmt.Printf("Signer: \t%X\n\n", acc.KeyPair.PublicKey.Raw)
 ````
+### Mosaic supply change transaction
+Mosaic supply change transaction is used to assign supply to a mosaic.
