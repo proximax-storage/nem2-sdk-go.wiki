@@ -1,5 +1,11 @@
+Transactions are actions taken on the blockchain that change its state.
+
+Once a transaction is initiated, it is still unconfirmed and thus not yet accepted by the network. At this point, it is not clear if it will get included in a block. Never rely on a transaction which has the state unconfirmed.
+
 ### [Transfer Transaction](https://github.com/proximax-storage/nem2-sdk-go/wiki/Transfer-Transaction)
+  * Transfer transaction is used to send assets between two accounts. It can hold a message of length 1024.
 ### [Register namespace transaction](https://github.com/proximax-storage/nem2-sdk-go/wiki/Register-namespace-transaction)
+  * Register namespace transaction is used to create and re-rental a namespace or subnamespace.
 ### Mosaic definition transaction
 Mosaic definition transaction is used to create a new mosaic.
 * **Name**
