@@ -21,6 +21,4 @@
     * Lock funds transaction.
     * Secret lock transaction.
     * Secret proof transaction.
-  * [Announces an aggregate bonded transaction](https://github.com/proximax-storage/nem2-sdk-go/wiki/Examples%3A-Announces-an-aggregate-bonded-transaction)
-  * [Announces a cosignature transaction](https://github.com/proximax-storage/nem2-sdk-go/wiki/Examples%3A-Announces-a-cosignature-transaction)
 * [Roadmap](https://github.com/proximax-storage/nem2-sdk-go/wiki/Roadmap)
