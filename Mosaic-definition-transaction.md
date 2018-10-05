@@ -65,7 +65,7 @@ mosaicDefinition, err := sdk.NewMosaicSupplyChangeTransaction(
 // Sign transaction
 stx, err := acc.Sign(mosaicDefinition)
 if err != nil {
-	panic(fmt.Errorf("NewMosaicDefinitionTransaction signing returned error: %s", err))
+	panic(fmt.Errorf("NewMosaicSupplyChangeTransaction signing returned error: %s", err))
 }
 
 // Announce transaction
