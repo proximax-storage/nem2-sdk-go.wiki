@@ -12,9 +12,9 @@
   * [Get Network info](https://github.com/proximax-storage/nem2-sdk-go/wiki/Examples%3A-Get-Network-info)
   * [Announces a transaction](https://github.com/proximax-storage/nem2-sdk-go/wiki/Examples%3A-Announces-a-transaction)
     * [Transfer Transaction.](https://github.com/proximax-storage/nem2-sdk-go/wiki/Transfer-Transaction)
-    * [Register namespace transaction.](https://github.com/proximax-storage/nem2-sdk-go/wiki/Register-namespace-transaction)
-    * [Mosaic definition transaction.](https://github.com/proximax-storage/nem2-sdk-go/wiki/Mosaic-definition-transaction)
-    * Mosaic supply change transaction.
+    * [Register namespace transaction](https://github.com/proximax-storage/nem2-sdk-go/wiki/Register-namespace-transaction)
+    * [Mosaic definition transaction](https://github.com/proximax-storage/nem2-sdk-go/wiki/Mosaic-definition-transaction)
+    * [Mosaic supply change transaction](https://github.com/proximax-storage/nem2-sdk-go/wiki/Mosaic-supply-change-transaction)
     * Modify multisig account transaction.
     * Aggregate transaction.
     * Cosignature transaction.
