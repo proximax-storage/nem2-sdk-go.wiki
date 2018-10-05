@@ -1,4 +1,4 @@
-###  [Transfer Transaction](https://github.com/proximax-storage/nem2-sdk-go/wiki/Examples%3A-Basic-Funtions)
+###  [Transfer Transaction](https://github.com/proximax-storage/nem2-sdk-go/wiki/Transfer-Transaction)
 ### Register namespace transaction
 Accounts can rent a namespace for an amount of blocks and after a this renew the contract.
 This is done via a **NewRegisterRootNamespaceTransaction()** and **NewRegisterSubNamespaceTransaction()**.
