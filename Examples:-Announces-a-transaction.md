@@ -78,22 +78,18 @@ func main() {
 }
 ```
 ### Register namespace transaction
-Register namespace transaction is used to create and re-rental a namespace or subnamespace.
-* **Type**
-  * The namespace type could be namespace or subnamespace.
-* **Name**
-  * A namespace name must be unique and may have a maximum length of 64 characters.
-    * Allowed characters are a, b, c, …, z, 0, 1, 2, …, 9, ‘, _ , -.
-* **Duration**
-  * Renting duration represents the number of confirmed blocks we would like to rent our namespace for.
-    During the renting period, there is the possibility to extend the rental by sending a RegisterNamespaceTransaction with the extra-confirmed block to rent the namespace.
-    When a renting period ends, the namespace will become inactive, and you will have N blocks to re-rent it.
-* **Parent namespace**
-  * If it is a subdomain, a reference to parent namespace name is required.
+Accounts can rent a namespace for an amount of blocks and after a this renew the contract.
+This is done via a **NewRegisterRootNamespaceTransaction()** and **NewRegisterSubNamespaceTransaction()**.
+- **Create a root namespace**
+  * Following parameters are required:
+     * **deadline** - The deadline to include the transaction.
+     * **namespaceName** - The namespace name.
+     * **duration** - The duration of the namespace.
+     * **networkType** - The network type.
 ```go
 rootNamespace, err := sdk.NewRegisterRootNamespaceTransaction(
 	sdk.NewDeadline(time.Hour*1),
-	"yaracuy",
+	"newnamespace",
 	big.NewInt(10000),
 	networkType,
 )
