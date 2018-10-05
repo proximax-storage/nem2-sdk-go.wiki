@@ -2,7 +2,7 @@
 Mosaic supply change transaction is used to assign supply to a mosaic.
 * Following parameters are required:
   * **Mosaic Id**
-    * Combination of namepsace name and mosaic name. For example “foo.bar:token”.
+    * Combination of namepsace name and mosaic name. For example “proximax.io:xpx”.
   * **Direction**
     * Could be Increase (0) or Decrease (1).
   * **Delta**
