@@ -119,7 +119,7 @@ fmt.Printf("Signer: \t%X\n", acc.KeyPair.PublicKey.Raw)
 SubNamespace, err := sdk.NewRegisterSubNamespaceTransaction(
 	sdk.NewDeadline(time.Hour*1),
 	"subnamespace",
-	sdk.NewNamespaceId(big.NewInt(4635294387305441662), "newnamespace"),
+	sdk.NewNamespaceId(big.NewInt(0), "newnamespace"),
 	networkType,
 )
 
