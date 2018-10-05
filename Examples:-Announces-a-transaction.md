@@ -10,4 +10,6 @@ Once a transaction is initiated, it is still unconfirmed and thus not yet accept
   * Mosaic definition transaction is used to create a new mosaic.
 ### [Mosaic supply change transaction](https://github.com/proximax-storage/nem2-sdk-go/wiki/Mosaic-supply-change-transaction)
   * Mosaic supply change transaction is used to assign supply to a mosaic.
+### [Modify multisig account transaction](https://github.com/proximax-storage/nem2-sdk-go/wiki/Modify-multisig-account-transaction)
+  * Modify multisig account transaction is used to change properties of a multisig account.
 #### Note: the connections to the server api are asynchronous and do not return the status of the transaction, to know the status you must use the websocket module of nem2-sdk-go.
