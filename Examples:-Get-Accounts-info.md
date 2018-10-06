@@ -135,13 +135,13 @@ const (
 	networkType = sdk.MijinTest
 
 	// A valid private key.
-	privateKeyOne = "09B049212018C668358143DD776A015B6935F7BF1EF0456249C0E8E1C862FFF3"
+	publicKeyOne = "E17324EAF403B5FD747055ED3ED97CFD1000AF176FB9294C9424A2814D765A76"
 )
 
 // Simple Account API request
 func main() {
 
-	accountOne, _ := sdk.NewAccount(privateKeyOne, networkType)
+	accountOne, _ := sdk.NewPublicAccount(publicKeyOne, networkType)
 
 	conf, err := sdk.LoadTestnetConfig(baseUrl)
 	if err != nil {
@@ -161,7 +161,7 @@ func main() {
 	// Get confirmed transactions information.
 	// Param PublicAccount - A PublicAccount struct
 	// Param opt - A AccountTransactionsOption struct
-	transactions, resp, err := client.Account.Transactions(context.Background(), accountOne.PublicAccount, &opt )
+	transactions, resp, err := client.Account.Transactions(context.Background(), accountOne, &opt )
 	if err != nil {
 		fmt.Printf("Account.Transactions returned error: %s", err)
 		return
