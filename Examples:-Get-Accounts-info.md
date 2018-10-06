@@ -118,22 +118,32 @@ Gets an array of confirmed transaction for which an account is signer or recipie
 package main
 
 import (
-	"encoding/json"
 	"fmt"
 	"github.com/proximax-storage/nem2-sdk-go/sdk"
 	"golang.org/x/net/context"
 )
 
+const (
+	// Catapult-api-rest server.
+	baseUrl = "http://catapult.internal.proximax.io:3000"
+
+	// Types of network.
+	// MainNet:   104
+	// TestNet:   152
+	// Mijin:     96
+	// MijinTest: 144
+	networkType = sdk.MijinTest
+
+	// A valid private key.
+	privateKeyOne = "09B049212018C668358143DD776A015B6935F7BF1EF0456249C0E8E1C862FFF3"
+)
+
 // Simple Account API request
 func main() {
 
-	networkType := sdk.MijinTest
+	accountOne, _ := sdk.NewAccount(privateKeyOne, networkType)
 
-	alicePrivateKey := "0F3CC33190A49ABB32E7172E348EA927F975F8829107AAA3D6349BB10797D4F6"
-
-	aliceAccount, _ := sdk.NewAccount(alicePrivateKey, networkType)
-
-	conf, err := sdk.LoadTestnetConfig("http://catapult.internal.proximax.io:3000")
+	conf, err := sdk.LoadTestnetConfig(baseUrl)
 	if err != nil {
 		panic(err)
 	}
@@ -151,14 +161,15 @@ func main() {
 	// Get confirmed transactions information.
 	// Param PublicAccount - A PublicAccount struct
 	// Param opt - A AccountTransactionsOption struct
-	transactions, resp, err := client.Account.Transactions(context.Background(), aliceAccount.PublicAccount, &opt )
+	transactions, resp, err := client.Account.Transactions(context.Background(), accountOne.PublicAccount, &opt )
 	if err != nil {
 		fmt.Printf("Account.Transactions returned error: %s", err)
 		return
 	}
+
 	fmt.Printf("Response Status Code == %d\n", resp.StatusCode)
-	for _, t := range transactions {
-		fmt.Printf("%s\n\n", t.String())
+	for _, txs := range transactions {
+		fmt.Printf("%s\n\n", txs.String())
 	}
 }
 ```
