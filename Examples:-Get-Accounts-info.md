@@ -4,22 +4,32 @@ Returns AccountInfo for an account.
 package main
 
 import (
-	"encoding/json"
 	"fmt"
 	"github.com/proximax-storage/nem2-sdk-go/sdk"
 	"golang.org/x/net/context"
 )
 
+const (
+	// Catapult-api-rest server.
+	baseUrl = "http://catapult.internal.proximax.io:3000"
+
+	// Types of network.
+	// MainNet:   104
+	// TestNet:   152
+	// Mijin:     96
+	// MijinTest: 144
+	networkType = sdk.MijinTest
+
+	// A valid private key.
+	publickey  = "E17324EAF403B5FD747055ED3ED97CFD1000AF176FB9294C9424A2814D765A76"
+)
+
 // Simple Account API request
 func main() {
 
-	networkType := sdk.MijinTest
+	address, _ := sdk.NewAddressFromPublicKey(publickey, networkType)
 
-	alicePublickey := "E17324EAF403B5FD747055ED3ED97CFD1000AF176FB9294C9424A2814D765A76"
-
-	aliceAddress, _ := sdk.NewAddressFromPublicKey(alicePublickey, networkType)
-
-	conf, err := sdk.LoadTestnetConfig("http://catapult.internal.proximax.io:3000")
+	conf, err := sdk.LoadTestnetConfig(baseUrl)
 	if err != nil {
 		panic(err)
 	}
@@ -29,14 +39,13 @@ func main() {
 
 	// Get AccountInfo for an account.
 	// Param address - A Address struct.
-	accountInfo, resp, err := client.Account.GetAccountInfo(context.Background(), aliceAddress)
+	accountInfo, resp, err := client.Account.GetAccountInfo(context.Background(), address)
 	if err != nil {
 		fmt.Printf("Account.GetAccountInfo returned error: %s", err)
 		return
 	}
-	accountInfoJson, _ := json.MarshalIndent(accountInfo, " ", "")
 	fmt.Printf("Response Status Code == %d\n", resp.StatusCode)
-	fmt.Printf("%s\n\n", string(accountInfoJson))
+	fmt.Printf(accountInfo.String())
 }
 ```
 ### Get AccountsInfo for different accounts.
