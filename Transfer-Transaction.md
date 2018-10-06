@@ -20,7 +20,7 @@ import (
 
 const (
 	// Catapult-api-rest server.
-	host = "http://catapult.internal.proximax.io:3000"
+	baseUrl = "http://catapult.internal.proximax.io:3000"
 
 	// Types of network.
 	// MainNet:   104
@@ -36,7 +36,7 @@ const (
 func main() {
 
 	// Testnet config default
-	conf, err := sdk.LoadTestnetConfig(host)
+	conf, err := sdk.LoadTestnetConfig(baseUrl)
 	if err != nil {
 		panic(err)
 	}
