@@ -199,10 +199,9 @@ for _, t := range unconfirmedTransactions {
 ```go
 getMultisigAccountInfo, resp, err := client.Account.GetMultisigAccountInfo(context.Background(), addressOne)
 if err != nil {
-    fmt.Printf("Account.GetMultisigAccountInfo returned error: %s", err)
-    return
+	fmt.Printf("Account.GetMultisigAccountInfo returned error: %s", err)
+	return
 }
-getMultisigAccountInfoJson, _ := json.Marshal(getMultisigAccountInfo)
 fmt.Printf("Response Status Code == %d\n", resp.StatusCode)
-fmt.Printf("%s\n\n", string(getMultisigAccountInfoJson))
+fmt.Printf("%s\n\n", getMultisigAccountInfo.String() )
 ```
