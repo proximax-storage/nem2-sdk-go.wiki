@@ -11,10 +11,13 @@ import (
 	"golang.org/x/net/context"
 )
 
+// Catapult-api-rest server.
+const	baseUrl = "http://catapult.internal.proximax.io:3000"
+
 // Simple Mosaic API request
 func main() {
 
-	conf, err := sdk.LoadTestnetConfig("http://catapult.internal.proximax.io:3000")
+	conf, err := sdk.LoadTestnetConfig(baseUrl)
 	if err != nil {
 		panic(err)
 	}
