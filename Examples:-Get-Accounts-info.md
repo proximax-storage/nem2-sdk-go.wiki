@@ -21,13 +21,13 @@ const (
 	networkType = sdk.MijinTest
 
 	// A valid private key.
-	publickey  = "E17324EAF403B5FD747055ED3ED97CFD1000AF176FB9294C9424A2814D765A76"
+	publicKeyOne  = "E17324EAF403B5FD747055ED3ED97CFD1000AF176FB9294C9424A2814D765A76"
 )
 
 // Simple Account API request
 func main() {
 
-	address, _ := sdk.NewAddressFromPublicKey(publickey, networkType)
+	addressOne, _ := sdk.NewAddressFromPublicKey(publicKeyOne, networkType)
 
 	conf, err := sdk.LoadTestnetConfig(baseUrl)
 	if err != nil {
@@ -39,7 +39,7 @@ func main() {
 
 	// Get AccountInfo for an account.
 	// Param address - A Address struct.
-	accountInfo, resp, err := client.Account.GetAccountInfo(context.Background(), address)
+	accountInfo, resp, err := client.Account.GetAccountInfo(context.Background(), addressOne)
 	if err != nil {
 		fmt.Printf("Account.GetAccountInfo returned error: %s", err)
 		return
@@ -115,71 +115,44 @@ func main() {
 ### Get confirmed transactions information.
 Gets an array of confirmed transaction for which an account is signer or recipient.
 ```go
-package main
+accountOne, _ := sdk.NewPublicAccount(publicKeyOne, networkType)
 
-import (
-	"fmt"
-	"github.com/proximax-storage/nem2-sdk-go/sdk"
-	"golang.org/x/net/context"
-)
+conf, err := sdk.LoadTestnetConfig(baseUrl)
+if err != nil {
+	panic(err)
+}
 
-const (
-	// Catapult-api-rest server.
-	baseUrl = "http://catapult.internal.proximax.io:3000"
+// Use the default http client
+client := sdk.NewClient(nil, conf)
 
-	// Types of network.
-	// MainNet:   104
-	// TestNet:   152
-	// Mijin:     96
-	// MijinTest: 144
-	networkType = sdk.MijinTest
+opt := sdk.AccountTransactionsOption{
+	// The number of transactions to return. Should be between 10 and 100, otherwise 10.
+	PageSize: 10,
+	// Identifier of the transaction after which we want the transactions to be returned. Eje: "5B2B0F61415CD864572BDA46".
+	Id:       "",
+}
 
-	// A valid private key.
-	publicKeyOne = "E17324EAF403B5FD747055ED3ED97CFD1000AF176FB9294C9424A2814D765A76"
-)
+// Get confirmed transactions information.
+// Param accountOne - A PublicAccount struct
+// Param opt - A AccountTransactionsOption struct
+transactions, resp, err := client.Account.Transactions(context.Background(), accountOne, &opt )
+if err != nil {
+	fmt.Printf("Account.Transactions returned error: %s", err)
+	return
+}
 
-// Simple Account API request
-func main() {
-
-	accountOne, _ := sdk.NewPublicAccount(publicKeyOne, networkType)
-
-	conf, err := sdk.LoadTestnetConfig(baseUrl)
-	if err != nil {
-		panic(err)
-	}
-
-	// Use the default http client
-	client := sdk.NewClient(nil, conf)
-
-	opt := sdk.AccountTransactionsOption{
-		// The number of transactions to return. Should be between 10 and 100, otherwise 10.
-		PageSize: 10,
-		// Identifier of the transaction after which we want the transactions to be returned. Eje: "5B2B0F61415CD864572BDA46".
-		Id:       "",
-	}
-
-	// Get confirmed transactions information.
-	// Param PublicAccount - A PublicAccount struct
-	// Param opt - A AccountTransactionsOption struct
-	transactions, resp, err := client.Account.Transactions(context.Background(), accountOne, &opt )
-	if err != nil {
-		fmt.Printf("Account.Transactions returned error: %s", err)
-		return
-	}
-
-	fmt.Printf("Response Status Code == %d\n", resp.StatusCode)
-	for _, txs := range transactions {
-		fmt.Printf("%s\n\n", txs.String())
-	}
+fmt.Printf("Response Status Code == %d\n", resp.StatusCode)
+for _, txs := range transactions {
+	fmt.Printf("%s\n\n", txs.String())
 }
 ```
 ### Get incoming transactions information.
 - Gets an array of transactions for which an account is the recipient.
 A transaction is said to be incoming regarding an account if the account is the recipient of a transaction.
-   * Param PublicAccount - A PublicAccount struct
+   * Param accountOne - A PublicAccount struct
    * Param opt - A AccountTransactionsOption struct
 ```go
-incomingTransactions, resp, err := client.Account.IncomingTransactions(context.Background(), aliceAccount.PublicAccount, &opt )
+incomingTransactions, resp, err := client.Account.IncomingTransactions(context.Background(), accountOne, &opt )
 if err != nil {
     fmt.Printf("Account.IncomingTransactions returned error: %s", err)
     return
@@ -192,10 +165,10 @@ for _, t := range incomingTransactions {
 ### Get outgoing transactions information.
 - Gets an array of transactions for which an account is the sender.
 A transaction is said to be outgoing egarding an account if the account is the sender of a transaction.
-   * Param PublicAccount - A PublicAccount struct
+   * Param accountOne - A PublicAccount struct
    * Param opt - A AccountTransactionsOption struct
 ```go
-outgoingTransactions, resp, err := client.Account.OutgoingTransactions(context.Background(), aliceAccount.PublicAccount, &opt )
+outgoingTransactions, resp, err := client.Account.OutgoingTransactions(context.Background(), accountOne, &opt )
 if err != nil {
     fmt.Printf("Account.OutgoingTransactions returned error: %s", err)
 	return
@@ -208,10 +181,10 @@ for _, t := range outgoingTransactions {
 ### Get unconfirmed transactions information.
 - Gets the array of transactions for which an account is the sender or
 receiver and which have not yet been included in a block.
-  * Param PublicAccount - A PublicAccount struct
+  * Param accountOne - A PublicAccount struct
   * Param opt - A AccountTransactionsOption struct
 ```go
-unconfirmedTransactions, resp, err := client.Account.UnconfirmedTransactions(context.Background(), aliceAccount.PublicAccount, &opt )
+unconfirmedTransactions, resp, err := client.Account.UnconfirmedTransactions(context.Background(), accountOne, &opt )
 if err != nil {
     fmt.Printf("Account.unconfirmedTransactions returned error: %s", err)
 	return
@@ -222,9 +195,9 @@ for _, t := range unconfirmedTransactions {
 }
 ```
 ### Get multisig account information.
-  * Param aliceAddress - Address struct.
+  * Param addressOne - Address struct.
 ```go
-getMultisigAccountInfo, resp, err := client.Account.GetMultisigAccountInfo(context.Background(), aliceAddress)
+getMultisigAccountInfo, resp, err := client.Account.GetMultisigAccountInfo(context.Background(), addressOne)
 if err != nil {
     fmt.Printf("Account.GetMultisigAccountInfo returned error: %s", err)
     return
