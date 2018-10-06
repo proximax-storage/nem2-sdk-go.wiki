@@ -55,22 +55,31 @@ Returns AccountsInfo for different accounts.
 package main
 
 import (
-	"encoding/json"
 	"fmt"
 	"github.com/proximax-storage/nem2-sdk-go/sdk"
 	"golang.org/x/net/context"
 )
 
+const (
+	// Catapult-api-rest server.
+	baseUrl = "http://catapult.internal.proximax.io:3000"
+
+	// Types of network.
+	// MainNet:   104
+	// TestNet:   152
+	// Mijin:     96
+	// MijinTest: 144
+	networkType = sdk.MijinTest
+
+	// A valid private key.
+	publicKeyOne = "E17324EAF403B5FD747055ED3ED97CFD1000AF176FB9294C9424A2814D765A76"
+	publicKeyTwo = "280F42F3898B79EB1E304D14F873186AC7D2401A787092D7BD1D2D34C6B182F9"
+)
+
 // Simple Account API request
 func main() {
 
-	networkType := sdk.MijinTest
-
-	alicePublicKey := "E17324EAF403B5FD747055ED3ED97CFD1000AF176FB9294C9424A2814D765A76"
-
-	carolPublicKey := "280F42F3898B79EB1E304D14F873186AC7D2401A787092D7BD1D2D34C6B182F9"
-
-	conf, err := sdk.LoadTestnetConfig("http://catapult.internal.proximax.io:3000")
+	conf, err := sdk.LoadTestnetConfig(baseUrl)
 	if err != nil {
 		panic(err)
 	}
@@ -78,16 +87,16 @@ func main() {
 	// Use the default http client
 	client := sdk.NewClient(nil, conf)
 
-	aliceAddress, _ := sdk.NewAddressFromPublicKey(alicePublicKey, networkType)
+	addressOne, _ := sdk.NewAddressFromPublicKey(publicKeyOne, networkType)
 
-	carolAddress, _ := sdk.NewAddressFromPublicKey(carolPublicKey, networkType)
+	addressTwo, _ := sdk.NewAddressFromPublicKey(publicKeyTwo, networkType)
 
 	var adds []*sdk.Address
 
 	// Append attachment into Address
-	adds = append(adds, aliceAddress)
+	adds = append(adds, addressOne)
 	// Append attachment into Address
-	adds = append(adds, carolAddress)
+	adds = append(adds, addressTwo)
 
 	// Get AccountsInfo for different accounts.
 	// Param adds - slice of Address.
@@ -96,9 +105,11 @@ func main() {
 		fmt.Printf("Account.GetAccountsInfo returned error: %s", err)
 		return
 	}
-	accountsInfoJson, _ := json.Marshal(accountsInfo)
 	fmt.Printf("Response Status Code == %d\n", resp.StatusCode)
-	fmt.Printf("%s\n\n", string(accountsInfoJson))
+	for _, accInfo := range accountsInfo {
+		fmt.Printf("%s\n", accInfo.String())
+		fmt.Println("---------------------------")
+	}
 }
 ```
 ### Get confirmed transactions information.
