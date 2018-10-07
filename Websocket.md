@@ -103,3 +103,18 @@ go func() {
 	}
 }()
 ````
+### Subscribe status
+The status channel notifies when a transaction related to an address rises an error. The message contains the error message and the transaction hash.
+````go
+c, _ := ws.Subscribe.Status(acc.Address.Address)
+ go func() {
+	for {
+		data := <-c.ChIn
+		ch := data.(sdk.StatusInfo)
+		//c.Unsubscribe()
+		fmt.Printf("Status: %v \n", ch.Status)
+		fmt.Printf("Status: %v \n", ch.Hash)
+		//panic(fmt.Sprint("Status: ", ch.Status))
+	}
+}()
+````
