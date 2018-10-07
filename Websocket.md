@@ -51,3 +51,29 @@ go func() {
 	}
 }()
 ````
+### Subscribe unconfirmedAdded
+The UnconfirmedAdded channel notifies when a transaction related to an address is in unconfirmed state and waiting to be included in a block. The message contains the transaction.
+````go
+a, _ := ws.Subscribe.UnconfirmedAdded(acc.Address.Address)
+go func() {
+	for {
+		data := <-a.ChIn
+		ch := data.(sdk.Transaction)
+		fmt.Printf("UnconfirmedAdded Tx Hash: %v \n", ch.GetAbstractTransaction().Hash)
+		//a.Unsubscribe()
+	}
+}()
+````
+### Subscribe partialAdded
+The partialAdded channel notifies when an aggregate bonded transaction related to an address is in partial state and waiting to have all required cosigners. The message contains a transaction.
+````go
+j, _ := ws.Subscribe.PartialAdded(acc.Address.Address)
+go func() {
+	for {
+		data := <-j.ChIn
+		ch := data.(sdk.Transaction)
+		fmt.Printf("PartialAdded Tx Hash: %v \n", ch.GetAbstractTransaction().Hash)
+		//a.Unsubscribe()
+	}
+}()
+````
