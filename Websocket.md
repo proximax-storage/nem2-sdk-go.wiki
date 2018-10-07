@@ -77,3 +77,42 @@ go func() {
 	}
 }()
 ````
+### Subscribe partialRemoved
+The partialRemoved channel notifies when a transaction related to an address was in partial state but not anymore. The message contains the transaction hash.
+````go
+a, _ := ws.Subscribe.PartialRemoved(acc.Address.Address)
+go func() {
+	for {
+		data := <-a.ChIn
+		ch := data.(sdk.Transaction)
+		fmt.Printf("PartialRemoved Tx Hash: %v \n", ch.GetAbstractTransaction().Hash)
+		//a.Unsubscribe()
+	}
+}()
+````
+### Subscribe PartialAdded
+The partialAdded channel notifies when an aggregate bonded transaction related to an address is in partial state and waiting to have all required cosigners. The message contains a transaction.
+````go
+j, _ := ws.Subscribe.PartialAdded(acc.Address.Address)
+go func() {
+	for {
+		data := <-j.ChIn
+		ch := data.(sdk.Transaction)
+		fmt.Printf("PartialAdded Tx Hash: %v \n", ch.GetAbstractTransaction().Hash)
+		//a.Unsubscribe()
+	}
+}()
+````
+### Subscribe cosignature
+The partialRemoved channel notifies when a cosignature signed transaction related to an address is added to an aggregate bonded transaction with partial state. The message contains the cosignature signed transaction.
+````go
+j, _ := ws.Subscribe.Cosignature(acc.Address.Address)
+go func() {
+	for {
+		data := <-j.ChIn
+		ch := data.(sdk.Transaction)
+		fmt.Printf("Cosignature Tx Hash: %v \n", ch.GetAbstractTransaction().Hash)
+		//a.Unsubscribe()
+	}
+}()
+````
