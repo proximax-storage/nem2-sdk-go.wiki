@@ -56,3 +56,24 @@
  - Create a mosaic supply change transaction
 ### [Modify multisig account transaction](https://github.com/proximax-storage/nem2-sdk-go/wiki/Modify-multisig-account-transaction)
  - Create a modify multisig account transaction
+### [Aggregate complete transaction]()
+ - Create a aggregate complete transaction
+### [Aggregate cosignature transaction]()
+ - Create a aggregate bonded transaction
+### [Aggregate Cosignature transaction]()
+ - Create a cosignature transaction
+### [Lock funds transaction]()
+ - Create a lock funds transaction
+### [Secret lock transaction]()
+ - Create a secret lock transaction
+### [Secret proof transaction]()
+ - Create a secret proof transaction
+### [Websocket](https://github.com/proximax-storage/nem2-sdk-go/wiki/Websocket)
+ - Subscribe a block channel
+ - Subscribe a confirmedAdded channel
+ - Subscribe a unconfirmedAdded channel
+ - Subscribe a unconfirmedRemoved channel
+ - Subscribe a partialAdded channel
+ - Subscribe a partialRemoved channel
+ - Subscribe a cosignature channel
+ - Subscribe a status channel
