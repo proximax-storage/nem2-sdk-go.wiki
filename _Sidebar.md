@@ -21,5 +21,5 @@
     * Lock funds transaction.
     * Secret lock transaction.
     * Secret proof transaction.
-* [WEbsocket](https://github.com/proximax-storage/nem2-sdk-go/wiki/Websocket)
+* [Websocket](https://github.com/proximax-storage/nem2-sdk-go/wiki/Websocket)
 * [Roadmap](https://github.com/proximax-storage/nem2-sdk-go/wiki/Roadmap)
