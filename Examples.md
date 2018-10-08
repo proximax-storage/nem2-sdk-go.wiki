@@ -56,7 +56,7 @@
  - Create a mosaic supply change transaction
 ### [Modify multisig account transaction](https://github.com/proximax-storage/nem2-sdk-go/wiki/Modify-multisig-account-transaction)
  - Create a modify multisig account transaction
-### [Aggregate complete transaction]()
+### [Aggregate complete transaction](https://github.com/proximax-storage/nem2-sdk-go/wiki/Aggregate-complete-transaction)
  - Create a aggregate complete transaction
 ### [Aggregate cosignature transaction]()
  - Create a aggregate bonded transaction
