@@ -96,3 +96,4 @@ func main() {
 	fmt.Printf("Signer: \t%X\n", acc.KeyPair.PublicKey.Raw)
 }
 ````
+**Nota: In this case, one private key can sign all the transactions in the aggregate, so it is aggregate complete.**
