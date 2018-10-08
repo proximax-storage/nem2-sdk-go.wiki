@@ -16,7 +16,7 @@
     * [Mosaic definition transaction](https://github.com/proximax-storage/nem2-sdk-go/wiki/Mosaic-definition-transaction)
     * [Mosaic supply change transaction](https://github.com/proximax-storage/nem2-sdk-go/wiki/Mosaic-supply-change-transaction)
     * [Modify multisig account transaction](https://github.com/proximax-storage/nem2-sdk-go/wiki/Modify-multisig-account-transaction)
-    * Aggregate transaction.
+    * [Aggregate complete transaction](https://github.com/proximax-storage/nem2-sdk-go/wiki/Aggregate-complete-transaction)
     * Cosignature transaction.
     * Lock funds transaction.
     * Secret lock transaction.
