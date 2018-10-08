@@ -1,5 +1,6 @@
 ### Aggregate complete transaction
 An aggregate transaction is complete if before announcing it to the network, all cosigners have signed it. If valid, it will be included in a block.
+* **In this case, one private key can sign all the transactions in the aggregate, so it is aggregate complete.**
 - Sending transactions to different recipients atomically
   * Aggregate transactions accept the following parameters:
     * **Inner Transaction**: Transactions initiated by different accounts. An aggregate transaction can contain up to 1000 inner transactions. Other aggregate transactions are not allowed as inner transactions.
@@ -96,4 +97,3 @@ func main() {
 	fmt.Printf("Signer: \t%X\n", acc.KeyPair.PublicKey.Raw)
 }
 ````
-**Nota: In this case, one private key can sign all the transactions in the aggregate, so it is aggregate complete.**
