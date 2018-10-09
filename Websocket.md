@@ -84,8 +84,8 @@ a, _ := ws.Subscribe.PartialRemoved(acc.Address.Address)
 go func() {
 	for {
 		data := <-a.ChIn
-		ch := data.(sdk.Transaction)
-		fmt.Printf("PartialRemoved Tx Hash: %v \n", ch.GetAbstractTransaction().Hash)
+		ch := data.(sdk.SubscribePartialRemoved)
+		fmt.Printf("PartialRemoved Tx Hash: %v \n", ch.Meta.Hash)
 		//a.Unsubscribe()
 	}
 }()
@@ -97,8 +97,9 @@ j, _ := ws.Subscribe.Cosignature(acc.Address.Address)
 go func() {
 	for {
 		data := <-j.ChIn
-		ch := data.(sdk.Transaction)
-		fmt.Printf("Cosignature Tx Hash: %v \n", ch.GetAbstractTransaction().Hash)
+		ch := data.(sdk.SignerInfo)
+		fmt.Printf("Cosignature PublicKey: %v \n", ch.Signer)
+		fmt.Printf("Cosignature Tx Hash: %v \n", ch.ParentHash)
 		//a.Unsubscribe()
 	}
 }()
