@@ -1,6 +1,6 @@
 ### Get mosaic information.
   * Param mosaic - Mosaic identifier.
-  * Example Mosaic identifier: "D525AD41D95FCF29"
+  * Example Mosaic identifier: "nem:xem"
 ```go
 package main
 
@@ -27,8 +27,8 @@ func main() {
 
 	// Get mosaic information.
 	// Param mosaic - Mosaic identifier.
-	// Example Mosaic identifier: "D525AD41D95FCF29"
-	getMosaic, resp, err := client.Mosaic.GetMosaic(context.Background(), "D525AD41D95FCF29")
+	// Example Mosaic identifier: "nem:xem"
+	getMosaic, resp, err := client.Mosaic.GetMosaic(context.Background(), "nem:xem")
 	if err != nil {
 		fmt.Printf("Mosaic.GetMosaic returned error: %s", err)
 		return
