@@ -8,11 +8,11 @@ Mosaic supply change transaction is used to assign supply to a mosaic.
   * **Delta**
     * The amount of supply to increase or decrease.
 ````go
-mosaicId, _ := sdk.NewMosaicId(big.NewInt(12763554090880030536), "mymosaic")
+mosaicId, _ := sdk.NewMosaicId(nil, "newnamespace:mymosaic")
 direction := 1
 delta := big.NewInt(100000000000)
 
-mosaicDefinition, err := sdk.NewMosaicSupplyChangeTransaction(
+mosaicSupplyChange, err := sdk.NewMosaicSupplyChangeTransaction(
 	sdk.NewDeadline(time.Hour*1),
 	mosaicId,
 	sdk.MosaicSupplyType(direction),
@@ -21,7 +21,7 @@ mosaicDefinition, err := sdk.NewMosaicSupplyChangeTransaction(
 )
 
 // Sign transaction
-stx, err := acc.Sign(mosaicDefinition)
+stx, err := acc.Sign(mosaicSupplyChange)
 if err != nil {
 	panic(fmt.Errorf("NewMosaicSupplyChangeTransaction signing returned error: %s", err))
 }
