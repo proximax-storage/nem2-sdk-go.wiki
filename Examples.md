@@ -58,7 +58,7 @@
  - Create a modify multisig account transaction
 ### [Aggregate complete transaction](https://github.com/proximax-storage/nem2-sdk-go/wiki/Aggregate-complete-transaction)
  - Create a aggregate complete transaction
-### [Aggregate cosignature transaction]()
+### [Aggregate bonded transaction](https://github.com/proximax-storage/nem2-sdk-go/wiki/Aggregate-bonded-transactions)
  - Create a aggregate bonded transaction
 ### [Aggregate Cosignature transaction]()
  - Create a cosignature transaction
