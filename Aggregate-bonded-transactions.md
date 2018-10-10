@@ -132,4 +132,4 @@ func main() {
 	fmt.Printf("Signer: \t%X\n", accOne.KeyPair.PublicKey.Raw)
 }
 ````
-* the next step is to consolidate the transaction by the missing cosignature.
+* the next step is to [consolidate the transaction](https://github.com/proximax-storage/nem2-sdk-go/wiki/Signing-announced-aggregate-bonded-transactions) by the missing cosignature.
