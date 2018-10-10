@@ -1,6 +1,7 @@
 ### Aggregate bonded transactions
 An aggregate transaction is considered to be bonded if requires signatures from other participants.
 * When sending an aggregate bonded transaction, an account must first announce and get confirmed a Lock Funds Transaction for this aggregate with at least 10 XEM. This mechanism is required to prevent network spamming.
+* Once the related aggregate bonded transaction is confirmed, locked funds become available again in the account that signed the initial lock funds transaction.
 
 ````go
 package main
