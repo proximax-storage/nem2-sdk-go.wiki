@@ -19,7 +19,4 @@
     * [Aggregate complete transaction](https://github.com/proximax-storage/nem2-sdk-go/wiki/Aggregate-complete-transaction)
     * [Aggregate bonded transactions](https://github.com/proximax-storage/nem2-sdk-go/wiki/Aggregate-bonded-transactions)
     * [Signing announced aggregate bonded transactions](https://github.com/proximax-storage/nem2-sdk-go/wiki/Signing-announced-aggregate-bonded-transactions)
-    * Secret lock transaction.
-    * Secret proof transaction.
   * [Websocket](https://github.com/proximax-storage/nem2-sdk-go/wiki/Websocket)
-* [Roadmap](https://github.com/proximax-storage/nem2-sdk-go/wiki/Roadmap)
