@@ -67,9 +67,11 @@ fmt.Printf("%s\n\n", string(getMosaicsJson))
 ```go
 var mosaics sdk.MosaicIds
 // Append attachment into Mosaics
-mosaics.MosaicIds = append(mosaics.MosaicIds, "D525AD41D95FCF29")
+xpxMosaicId, _ := sdk.NewMosaicId(nil, "proximax:xpx")
+// Append attachment into Mosaics
+xemMosaicId, _ := sdk.NewMosaicId(nil, "nem:xem")
 
-getMosaicNames, resp, err := client.Mosaic.GetMosaicNames(context.Background(), &mosaics)
+getMosaicNames, resp, err := client.Mosaic.GetMosaicNames(context.Background(), mosaics)
 if err != nil {
 	fmt.Printf("Mosaic.GetMosaicNames returned error: %s", err)
 	return
