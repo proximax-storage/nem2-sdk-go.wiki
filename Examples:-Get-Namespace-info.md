@@ -21,7 +21,10 @@ func main() {
 	// Use the default http client
 	client := sdk.NewClient(nil, conf)
 
-	getNamespace, resp, err := client.Namespace.GetNamespace(context.Background(), "84B3552D375FFA4B")
+	// Generate Id from namespaceName
+	namespaceId, _ := sdk.NewNamespaceIdFromName("nem")
+
+	getMosaicsFromNamespace, resp, err := client.Mosaic.GetMosaicsFromNamespace(context.Background(), namespaceId, nil, 0)
 	if err != nil {
 		fmt.Printf("Namespace.GetNamespace returned error: %s", err)
 		return
