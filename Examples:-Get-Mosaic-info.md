@@ -25,10 +25,12 @@ func main() {
 	// Use the default http client
 	client := sdk.NewClient(nil, conf)
 
-	// Get mosaic information.
-	// Param mosaic - Mosaic identifier.
+        // Create a Mosaic identifier.
 	// Example Mosaic identifier: "nem:xem"
-	getMosaic, resp, err := client.Mosaic.GetMosaic(context.Background(), "nem:xem")
+        mosaicId, _ := sdk.NewMosaicId(nil, "nem:xem")
+
+	// Get mosaic information.
+	getMosaic, resp, err := client.Mosaic.GetMosaic(context.Background(), mosaicId)
 	if err != nil {
 		fmt.Printf("Mosaic.GetMosaic returned error: %s", err)
 		return
