@@ -30,7 +30,7 @@ func main() {
         mosaicId, _ := sdk.NewMosaicId(nil, "nem:xem")
 
 	// Get mosaic information.
-	getMosaic, resp, err := client.Mosaic.GetMosaic(context.Background(), mosaicId)
+	getMosaic, resp, err := client.Mosaic.GetMosaic(context.Background(), *mosaicId)
 	if err != nil {
 		fmt.Printf("Mosaic.GetMosaic returned error: %s", err)
 		return
@@ -43,11 +43,15 @@ func main() {
 ### Get information for a set of mosaics.
   * Param mosaics - A MosaicIds struct.
 ```go
+// Create the Mosaics identifier.
+xpxMosaicId, _ := sdk.NewMosaicId(nil, "proximax:xpx")
+xemMosaicId, _ := sdk.NewMosaicId(nil, "nem:xem")
+
 var mosaics sdk.MosaicIds
 // Append attachment into Mosaics
-mosaics.MosaicIds = append(mosaics.MosaicIds, "D525AD41D95FCF29")
+mosaics.MosaicIds = append(mosaics.MosaicIds, xpxMosaicId)
 // Append attachment into Mosaics
-mosaics.MosaicIds = append(mosaics.MosaicIds, "D525AD41D95FCF28")
+mosaics.MosaicIds = append(mosaics.MosaicIds, xemMosaicId)
 
 getMosaics, resp, err := client.Mosaic.GetMosaics(context.Background(), mosaics)
 if err != nil {
