@@ -11,7 +11,7 @@ import (
 	"github.com/proximax-storage/nem2-sdk-go/sdk"
 )
 
-const	baseUrl     = "http://catapult.internal.proximax.io:3000"
+const	baseUrl     = "http://localhost:3000"
 
 func main() {
 
@@ -34,7 +34,7 @@ func main() {
 The confirmedAdded channel notifies when a transaction related to an address is included in a block. The message contains the transaction.
 ````go
 const (
-	baseUrl     = "http://catapult.internal.proximax.io:3000"
+	baseUrl     = "http://localhost:3000"
 	networkType = sdk.MijinTest
 	privateKey  = "24CEC4F2DD1A28EBB2C0CF6D4D181BA2C0F1E215C42B9059EEFB65B1FAEE1B99"
 )

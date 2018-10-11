@@ -16,7 +16,7 @@ import (
 
 const (
 	// Catapult-api-rest server.
-	baseUrl = "http://catapult.internal.proximax.io:3000"
+	baseUrl = "http://localhost:3000"
 
 	// Types of network.
 	// MainNet:   104

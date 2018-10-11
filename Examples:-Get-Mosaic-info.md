@@ -12,7 +12,7 @@ import (
 )
 
 // Catapult-api-rest server.
-const	baseUrl = "http://catapult.internal.proximax.io:3000"
+const	baseUrl = "http://localhost:3000"
 
 // Simple Mosaic API request
 func main() {

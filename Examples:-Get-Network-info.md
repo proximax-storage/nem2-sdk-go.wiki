@@ -11,7 +11,7 @@ import (
 // Simple Network API request
 func main() {
 
-	conf, err := sdk.LoadTestnetConfig("http://catapult.internal.proximax.io:3000")
+	conf, err := sdk.LoadTestnetConfig("http://localhost:3000")
 	if err != nil {
 		panic(err)
 	}
