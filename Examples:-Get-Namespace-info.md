@@ -41,11 +41,9 @@ func main() {
   * Param dsid - Identifier of the namespace after which we want the transactions to be returned.
   * Param 0 - The number of namespaces to return.
 ```go
-add := sdk.Address{Address: "SAUUKSFBYHI57KTEXQNJWHOKXITF7T4BXON3GVTJ"}
+add := &sdk.Address{Address: "SAUUKSFBYHI57KTEXQNJWHOKXITF7T4BXON3GVTJ"}
 
-dsid := "5B55E02EACCB7B00015DB6EB"
-
-getNamespacesFromAccount, resp, err := client.Namespace.GetNamespacesFromAccount(context.Background(), &add, dsid, 0)
+getNamespacesFromAccount, resp, err := client.Namespace.GetNamespacesFromAccount(context.Background(), add, "", 0)
 if err != nil {
 	fmt.Printf("Namespace.GetNamespacesFromAccount returned error: %s", err)
 	return
@@ -56,9 +54,10 @@ fmt.Printf("%s\n\n", string(getNamespacesFromAccountJson))
 ```
 ### Get readable names for a set of namespaces.
 ```go
-NamespaceIDs := &sdk.NamespaceIds{
+namespaceId, _ := sdk.NewNamespaceIdFromName("nem")
+NamespaceIDs := sdk.NamespaceIds{
 	List: []*sdk.NamespaceId{
-		{FullName: "84B3552D375FFA4B"},
+		namespaceId,
 	},
 }
 
