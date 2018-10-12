@@ -90,15 +90,17 @@ fmt.Printf("%s\n\n", string(getMosaicNamesJson))
 if left empty, all the masaic related to the Namespace identifier will be returned.
   * Param 0 - The number of mosaics to return.
 ```go
-getMosaicsFromNamespace, resp, err := client.Mosaic.GetMosaicsFromNamespace(context.Background(), "84B3552D375FFA4B", "5B55E02EACCB7B00015DB6EC", 0)
+namespaceId, _ := sdk.NewNamespaceIdFromName("nem")
+
+getMosaicsFromNamespace, resp, err := client.Mosaic.GetMosaicsFromNamespace(context.Background(), namespaceId, nil, 0)
 if err != nil {
 	fmt.Printf("Mosaic.GetMosaicsFromNamespace returned error: %s", err)
 	return
 }
-fmt.Printf("Response Status Code == %d\n", resp.StatusCode)
 
+fmt.Printf("Response Status Code == %d\n", resp.StatusCode)
 for _, m := range getMosaicsFromNamespace {
-     getMosaicsFromNamespaceJson, _ := json.MarshalIndent(m, "", " ")
-     fmt.Printf("%s\n\n", string(getMosaicsFromNamespaceJson))
+	getMosaicsFromNamespaceJson, _ := json.MarshalIndent(m, "", " ")
+	fmt.Printf("%s\n\n", string(getMosaicsFromNamespaceJson))
 }
 ```
