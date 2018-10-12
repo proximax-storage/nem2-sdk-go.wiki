@@ -37,12 +37,14 @@ fmt.Printf("Signer: \t%X\n", acc.KeyPair.PublicKey.Raw)
      * **parentNamespace** - The parent namespace name.
      * **networkType** - The network type.
 ```go
+parentNamespace, _ := sdk.NewNamespaceIdFromName("newnamespace")
+	
 SubNamespace, err := sdk.NewRegisterSubNamespaceTransaction(
-	sdk.NewDeadline(time.Hour*1),
-	"subnamespace",
-	sdk.NewNamespaceId(big.NewInt(4635294387305441662), "newnamespace"),
-	networkType,
-)
+		sdk.NewDeadline(time.Hour*1),
+		"subnamespace",
+		parentNamespace,
+		networkType,
+	)
 
 // Sign transaction
 stx, err := acc.Sign(SubNamespace)
