@@ -29,7 +29,7 @@ func main() {
 
 	addressOne, _ := sdk.NewAddressFromPublicKey(publicKeyOne, networkType)
 
-	conf, err := sdk.LoadTestnetConfig(baseUrl)
+	conf, err := sdk.NewConfig(baseUrl,networkType)
 	if err != nil {
 		panic(err)
 	}
@@ -79,7 +79,7 @@ const (
 // Simple Account API request
 func main() {
 
-	conf, err := sdk.LoadTestnetConfig(baseUrl)
+	conf, err := sdk.NewConfig(baseUrl,networkType)
 	if err != nil {
 		panic(err)
 	}
@@ -117,7 +117,7 @@ Gets an array of confirmed transaction for which an account is signer or recipie
 ```go
 accountOne, _ := sdk.NewPublicAccount(publicKeyOne, networkType)
 
-conf, err := sdk.LoadTestnetConfig(baseUrl)
+conf, err := sdk.NewConfig(baseUrl,networkType)
 if err != nil {
 	panic(err)
 }
