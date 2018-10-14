@@ -17,7 +17,7 @@ const	baseUrl = "http://localhost:3000"
 // Simple Mosaic API request
 func main() {
 
-	conf, err := sdk.LoadTestnetConfig(baseUrl)
+	conf, err := sdk.NewConfig(baseUrl,networkType)
 	if err != nil {
 		panic(err)
 	}
