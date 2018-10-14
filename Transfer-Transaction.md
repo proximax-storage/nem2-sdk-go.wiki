@@ -36,7 +36,7 @@ const (
 func main() {
 
 	// Testnet config default
-	conf, err := sdk.LoadTestnetConfig(baseUrl)
+	conf, err := sdk.NewConfig(baseUrl,networkType)
 	if err != nil {
 		panic(err)
 	}
