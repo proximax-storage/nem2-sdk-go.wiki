@@ -14,7 +14,7 @@ import (
 // Simple Blockchain API request
 func main() {
 
-	conf, err := sdk.LoadTestnetConfig("http://localhost:3000")
+	conf, err := sdk.NewConfig("http://localhost:3000",sdk.MijinTest)
 	if err != nil {
 		panic(err)
 	}
