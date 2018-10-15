@@ -11,8 +11,11 @@ import (
 	"golang.org/x/net/context"
 )
 
-// Catapult-api-rest server.
-const	baseUrl = "http://localhost:3000"
+const (
+        // Catapult-api-rest server.
+	baseUrl = "http://localhost:3000"
+	networkType = sdk.MijinTest
+)
 
 // Simple Transaction API request
 func main() {
