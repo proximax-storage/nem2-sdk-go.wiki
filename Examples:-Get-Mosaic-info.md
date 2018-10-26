@@ -47,8 +47,8 @@ func main() {
   * Param mosaics - A MosaicIds struct.
 ```go
 // Create the Mosaics identifier.
-xpxMosaicId, _ := sdk.NewMosaicId(nil, "proximax:xpx")
-xemMosaicId, _ := sdk.NewMosaicId(nil, "nem:xem")
+xpxMosaicId, _ := sdk.NewMosaicIdFromName("proximax:xpx")
+xemMosaicId, _ := sdk.NewMosaicIdFromName("nem:xem")
 
 var mosaics sdk.MosaicIds
 // Append attachment into Mosaics
@@ -69,8 +69,8 @@ fmt.Printf("%s\n\n", string(getMosaicsJson))
  * Param mosaics - A MosaicIds struct.
 ```go
 // Create the Mosaics identifier.
-xpxMosaicId, _ := sdk.NewMosaicId(nil, "proximax:xpx")
-xemMosaicId, _ := sdk.NewMosaicId(nil, "nem:xem")
+xpxMosaicId, _ := sdk.NewMosaicIdFromName("proximax:xpx")
+xemMosaicId, _ := sdk.NewMosaicIdFromName("nem:xem")
 
 var mosaics sdk.MosaicIds
 // Append attachment into Mosaics
