@@ -31,7 +31,7 @@ func main() {
 	}
 	fmt.Printf("Response Status Code == %d\n", resp.StatusCode)
 
-	getNamespaceJson, _ := json.MarshalIndent(getNamespace, "", " ")
+	getNamespaceJson, _ := json.MarshalIndent(getMosaicsFromNamespace, "", " ")
 
 	fmt.Printf("%s\n\n", string(getNamespaceJson))
 }
