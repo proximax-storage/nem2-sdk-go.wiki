@@ -12,7 +12,10 @@ import (
 )
 
 // Catapult-api-rest server.
-const	baseUrl = "http://localhost:3000"
+const	( 
+         baseUrl = "http://localhost:3000"
+         networkType = sdk.MijinTest
+)
 
 // Simple Mosaic API request
 func main() {
@@ -27,7 +30,7 @@ func main() {
 
         // Create a Mosaic identifier.
 	// Example Mosaic identifier: "nem:xem"
-        mosaicId, _ := sdk.NewMosaicId(nil, "nem:xem")
+        mosaicId, _ := sdk.NewMosaicIdFromName("nem:xem")
 
 	// Get mosaic information.
 	getMosaic, resp, err := client.Mosaic.GetMosaic(context.Background(), mosaicId)
