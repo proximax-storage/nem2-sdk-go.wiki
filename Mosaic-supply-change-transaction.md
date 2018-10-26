@@ -8,7 +8,7 @@ Mosaic supply change transaction is used to assign supply to a mosaic.
   * **Delta**
     * The amount of supply to increase or decrease.
 ````go
-mosaicId, _ := sdk.NewMosaicId(nil, "newnamespace:mymosaic")
+mosaicId, _ := sdk.NewMosaicIdFromName("newnamespace:mymosaic")
 direction := 1
 delta := big.NewInt(100000000000)
 
