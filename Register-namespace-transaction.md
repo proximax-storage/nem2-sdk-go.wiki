@@ -8,9 +8,12 @@ This is done via a **NewRegisterRootNamespaceTransaction()** and **NewRegisterSu
      * **duration** - The duration of the namespace.
      * **networkType** - The network type.
 ```go
+// Generate Id from namespaceName
+namespaceId, _ := sdk.NewNamespaceIdFromName("newnamespace")
+
 rootNamespace, err := sdk.NewRegisterRootNamespaceTransaction(
 	sdk.NewDeadline(time.Hour*1),
-	"newnamespace",
+	namespaceId,
 	big.NewInt(10000),
 	networkType,
 )
