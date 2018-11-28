@@ -26,7 +26,7 @@ func main() {
 	d, _ := ws.Subscribe.Block()
 
 	for {
-		data := <-d.ChIn
+		data := <-d.Ch
 		ch := data.(*sdk.BlockInfo)
 		fmt.Printf("Block received with height: %v \n", ch.Height)
 	}
@@ -45,7 +45,7 @@ acc, err := sdk.NewAccount(privateKey, networkType)
 b, _ := ws.Subscribe.ConfirmedAdded(acc.Address.Address)
 go func() {
 	for {
-		data := <-b.ChIn
+		data := <-b.Ch
 		ch := data.(sdk.Transaction)
 		fmt.Printf("ConfirmedAdded Tx Hash: %v \n", ch.GetAbstractTransaction().Hash)
 		//b.Unsubscribe()
@@ -59,7 +59,7 @@ The UnconfirmedAdded channel notifies when a transaction related to an address i
 a, _ := ws.Subscribe.UnconfirmedAdded(acc.Address.Address)
 go func() {
 	for {
-		data := <-a.ChIn
+		data := <-a.Ch
 		ch := data.(sdk.Transaction)
 		fmt.Printf("UnconfirmedAdded Tx Hash: %v \n", ch.GetAbstractTransaction().Hash)
 		//a.Unsubscribe()
@@ -72,7 +72,7 @@ The partialAdded channel notifies when an aggregate bonded transaction related t
 j, _ := ws.Subscribe.PartialAdded(acc.Address.Address)
 go func() {
 	for {
-		data := <-j.ChIn
+		data := <-j.Ch
 		ch := data.(sdk.Transaction)
 		fmt.Printf("PartialAdded Tx Hash: %v \n", ch.GetAbstractTransaction().Hash)
 		//a.Unsubscribe()
@@ -85,7 +85,7 @@ The partialRemoved channel notifies when a transaction related to an address was
 a, _ := ws.Subscribe.PartialRemoved(acc.Address.Address)
 go func() {
 	for {
-		data := <-a.ChIn
+		data := <-a.Ch
 		ch := data.(sdk.SubscribePartialRemoved)
 		fmt.Printf("PartialRemoved Tx Hash: %v \n", ch.Meta.Hash)
 		//a.Unsubscribe()
@@ -98,7 +98,7 @@ The partialRemoved channel notifies when a cosignature signed transaction relate
 j, _ := ws.Subscribe.Cosignature(acc.Address.Address)
 go func() {
 	for {
-		data := <-j.ChIn
+		data := <-j.Ch
 		ch := data.(sdk.SignerInfo)
 		fmt.Printf("Cosignature PublicKey: %v \n", ch.Signer)
 		fmt.Printf("Cosignature Tx Hash: %v \n", ch.ParentHash)
@@ -112,7 +112,7 @@ The status channel notifies when a transaction related to an address rises an er
 c, _ := ws.Subscribe.Status(acc.Address.Address)
  go func() {
 	for {
-		data := <-c.ChIn
+		data := <-c.Ch
 		ch := data.(sdk.StatusInfo)
 		//c.Unsubscribe()
 		fmt.Printf("Status: %v \n", ch.Status)
