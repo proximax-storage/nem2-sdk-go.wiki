@@ -16,8 +16,8 @@ const	baseUrl     = "http://localhost:3000"
 func main() {
 
         // timeout in milliseconds
-	// 25000 ms = 35 seconds
-        ws, err := sdk.NewConnectWs(baseUrl, 35000)
+	// 60000 ms = 60 seconds
+        ws, err := sdk.NewConnectWs(baseUrl, 60000)
 	if err != nil {
 		panic(err)
 	}
