@@ -45,8 +45,7 @@ b, _ := ws.Subscribe.ConfirmedAdded(acc.Address.Address)
 go func() {
 	for {
 		data := <-b.Ch
-		ch := data.(sdk.Transaction)
-		fmt.Printf("ConfirmedAdded Tx Hash: %v \n", ch.GetAbstractTransaction().Hash)
+		fmt.Printf("ConfirmedAdded Tx Hash: %v \n", data.GetAbstractTransaction().Hash)
 		//b.Unsubscribe()
 		fmt.Println("Successful transfer!")
 	}
@@ -59,8 +58,7 @@ a, _ := ws.Subscribe.UnconfirmedAdded(acc.Address.Address)
 go func() {
 	for {
 		data := <-a.Ch
-		ch := data.(sdk.Transaction)
-		fmt.Printf("UnconfirmedAdded Tx Hash: %v \n", ch.GetAbstractTransaction().Hash)
+		fmt.Printf("UnconfirmedAdded Tx Hash: %v \n", data.GetAbstractTransaction().Hash)
 		//a.Unsubscribe()
 	}
 }()
@@ -72,8 +70,7 @@ j, _ := ws.Subscribe.PartialAdded(acc.Address.Address)
 go func() {
 	for {
 		data := <-j.Ch
-		ch := data.(sdk.Transaction)
-		fmt.Printf("PartialAdded Tx Hash: %v \n", ch.GetAbstractTransaction().Hash)
+		fmt.Printf("PartialAdded Tx Hash: %v \n", data.GetAbstractTransaction().Hash)
 		//a.Unsubscribe()
 	}
 }()
@@ -85,8 +82,7 @@ a, _ := ws.Subscribe.PartialRemoved(acc.Address.Address)
 go func() {
 	for {
 		data := <-a.Ch
-		ch := data.(sdk.SubscribePartialRemoved)
-		fmt.Printf("PartialRemoved Tx Hash: %v \n", ch.Meta.Hash)
+		fmt.Printf("PartialRemoved Tx Hash: %v \n", data.Meta.Hash)
 		//a.Unsubscribe()
 	}
 }()
@@ -98,9 +94,8 @@ j, _ := ws.Subscribe.Cosignature(acc.Address.Address)
 go func() {
 	for {
 		data := <-j.Ch
-		ch := data.(sdk.SignerInfo)
-		fmt.Printf("Cosignature PublicKey: %v \n", ch.Signer)
-		fmt.Printf("Cosignature Tx Hash: %v \n", ch.ParentHash)
+		fmt.Printf("Cosignature PublicKey: %v \n", data.Signer)
+		fmt.Printf("Cosignature Tx Hash: %v \n", data.ParentHash)
 		//a.Unsubscribe()
 	}
 }()
@@ -112,11 +107,10 @@ c, _ := ws.Subscribe.Status(acc.Address.Address)
  go func() {
 	for {
 		data := <-c.Ch
-		ch := data.(sdk.StatusInfo)
 		//c.Unsubscribe()
-		fmt.Printf("Status: %v \n", ch.Status)
-		fmt.Printf("Status: %v \n", ch.Hash)
-		//panic(fmt.Sprint("Status: ", ch.Status))
+		fmt.Printf("Status: %v \n", data.Status)
+		fmt.Printf("Status: %v \n", data.Hash)
+		//panic(fmt.Sprint("Status: ", data.Status))
 	}
 }()
 ````
