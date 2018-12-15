@@ -17,6 +17,7 @@ func main() {
 
         // timeout in milliseconds
 	// 60000 ms = 60 seconds
+        // 0 = without timeout
         ws, err := sdk.NewConnectWs(baseUrl, 60000)
 	if err != nil {
 		panic(err)
