@@ -27,8 +27,7 @@ func main() {
 
 	for {
 		data := <-d.Ch
-		ch := data.(*sdk.BlockInfo)
-		fmt.Printf("Block received with height: %v \n", ch.Height)
+		fmt.Printf("Block received with height: %v \n", data.Height)
 	}
 }
 ````
