@@ -42,7 +42,7 @@ func main() {
 	}
 
 	// Create an account from a private key
-	acc, err := sdk.NewAccount(privateKey, networkType)
+	acc, err := sdk.NewAccountFromPrivateKey(privateKey, networkType)
 
 	// Use the default http client
 	client := sdk.NewClient(nil, conf)
