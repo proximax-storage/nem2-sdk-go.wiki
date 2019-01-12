@@ -67,12 +67,11 @@ func main() {
 	}
 
 	// Announce transaction
-	restTx, resp, err := client.Transaction.Announce(context.Background(), stx)
+	restTx, err := client.Transaction.Announce(context.Background(), stx)
 	if err != nil {
 		panic(err)
 	}
 	fmt.Printf("%s\n", restTx)
-	fmt.Printf("Response Status Code == %d\n\n", resp.StatusCode)
 	fmt.Printf("Hash: \t\t%v\n", stx.Hash)
 	fmt.Printf("Signer: \t%X\n", acc.KeyPair.PublicKey.Raw)
 }
