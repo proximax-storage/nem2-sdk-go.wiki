@@ -54,7 +54,7 @@ func main() {
 		// The address of the recipient account.
 		sdk.NewAddress("SBILTA367K2LX2FEXG5TFWAS7GEFYAGY7QLFBYKC", networkType),
 		// The array of mosaic to be sent.
-		sdk.Mosaics{sdk.Xem(10000000)},
+		[]*sdk.Mosaic{sdk.Xem(10000000)},
 		// The transaction message of 1024 characters.
 		sdk.NewPlainMessage(""),
 		networkType,
