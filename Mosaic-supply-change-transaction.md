@@ -8,7 +8,7 @@ Mosaic supply change transaction is used to assign supply to a mosaic.
   * **Delta**
     * The amount of supply to increase or decrease.
 ````go
-mosaicId, _ := sdk.NewMosaicIdFromName("newnamespace:mymosaic")
+mosaicId, _ := sdk.NewMosaicIdFromFullName("newnamespace:mymosaic")
 direction := 1
 delta := big.NewInt(100000000000)
 
@@ -27,12 +27,11 @@ if err != nil {
 }
 
 // Announce transaction
-restTx, resp, err := client.Transaction.Announce(context.Background(), stx)
+restTx, err := client.Transaction.Announce(context.Background(), stx)
 if err != nil {
 	panic(err)
 }
 fmt.Printf("%s\n", restTx)
-fmt.Printf("Response Status Code == %d\n\n", resp.StatusCode)
 fmt.Printf("Hash: \t\t%v\n", stx.Hash)
 fmt.Printf("Signer: \t%X\n\n", acc.KeyPair.PublicKey.Raw)
 ````
