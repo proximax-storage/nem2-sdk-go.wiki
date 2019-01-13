@@ -34,13 +34,13 @@ func main() {
 	}
 
 	// Create an account from a private key
-	accTwo, err := sdk.NewAccount(privateKey, networkType)
+	accTwo, err := sdk.NewAccountFromPrivateKey(privateKey, networkType)
 
 	// Use the default http client
 	client := sdk.NewClient(nil, conf)
 
 	// Fetch all aggregate bonded transactions pending to be signed by your account.
-	aggregateBonded, _, err := client.Account.AggregateBondedTransactions(context.Background(), accTwo.PublicAccount, nil)
+	aggregateBonded, err := client.Account.AggregateBondedTransactions(context.Background(), accTwo.PublicAccount, nil)
 	if err != nil {
 		fmt.Printf("Account.AggregateBondedTransactions returned error: %s", err)
 		return
@@ -61,12 +61,11 @@ func main() {
 		}
 
 		// Announce Aggregate bonded cosignature
-		restlockFundsTx, resp, err := client.Transaction.AnnounceAggregateBondedCosignature(context.Background(), signWithCosignatures)
+		restlockFundsTx, err := client.Transaction.AnnounceAggregateBondedCosignature(context.Background(), signWithCosignatures)
 		if err != nil {
 			panic(fmt.Errorf("AnnounceAggregateBondedCosignature returned error: %s", err))
 		}
 		fmt.Printf("%s\n", restlockFundsTx)
-		fmt.Printf("Response Status Code == %d\n\n", resp.StatusCode)
 		fmt.Printf("Hash: \t\t%v\n", restlockFundsTx)
 		fmt.Printf("Signer: \t%X\n", accTwo.KeyPair.PublicKey.Raw)
 	}
