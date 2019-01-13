@@ -39,10 +39,10 @@ func main() {
 	}
 
 	// Create an account from a private key
-	accOne, err := sdk.NewAccount(privateKey, networkType)
+	accOne, err := sdk.NewAccountFromPrivateKey(privateKey, networkType)
 
 	// Create an account from a public key
-	accTwo, err := sdk.NewPublicAccount(publicKey, networkType)
+	accTwo, err := sdk.NewAccountFromPublicKey(publicKey, networkType)
 
 	// Use the default http client
 	client := sdk.NewClient(nil, conf)
@@ -56,13 +56,13 @@ func main() {
 		// The address of the recipient account.
 		sdk.NewAddress("SBP7IXHOM4A5KGFIGBOXYX6RQFCOAAJCUVKCQMGX", networkType),
 		// The array of mosaic to be sent.
-		sdk.Mosaics{sdk.Xem(50)},
+		[]*sdk.Mosaic{sdk.Xem(50)},
 		// The transaction message of 1024 characters.
 		sdk.NewPlainMessage("Purchase tickets"),
 		networkType,
 	)
 
-	mosaicId, err := sdk.NewMosaicId(nil, "currency:tickets")
+	mosaicId, err := sdk.NewMosaicIdFromFullName("currency:tickets")
 	euro := sdk.Mosaic{
 		MosaicId: mosaicId,
 		Amount:   big.NewInt(10),
@@ -74,7 +74,7 @@ func main() {
 		// The address of the recipient account.
 		sdk.NewAddress("SDRXCTNBMDTUGZDJICELNF3Y5KZJLOI2I6E2BXJM", networkType),
 		// The array of mosaic to be sent.
-		sdk.Mosaics{&euro},
+		[]*sdk.Mosaic{&euro},
 		// The transaction message of 1024 characters.
 		sdk.NewPlainMessage("Tickets sale"),
 		networkType,
@@ -109,12 +109,11 @@ func main() {
 	}
 
 	// Announce LockFunds transaction
-	restlockFundsTx, resp, err := client.Transaction.Announce(context.Background(), lockFundsTxSigned)
+	restlockFundsTx, err := client.Transaction.Announce(context.Background(), lockFundsTxSigned)
 	if err != nil {
 		panic(fmt.Errorf("AnnounceLockFundsTransaction returned error: %s", err))
 	}
 	fmt.Printf("%s\n", restlockFundsTx)
-	fmt.Printf("Response Status Code == %d\n\n", resp.StatusCode)
 	fmt.Printf("Hash: \t\t%v\n", lockFundsTxSigned.Hash)
 	fmt.Printf("Signer: \t%X\n", accOne.KeyPair.PublicKey.Raw)
 
@@ -122,12 +121,11 @@ func main() {
 	time.Sleep(time.Second * 15)
 
 	// Announce aggregate bonded transaction
-	restTx, resp, err := client.Transaction.AnnounceAggregateBonded(context.Background(), aggregateSigned)
+	restTx, err := client.Transaction.AnnounceAggregateBonded(context.Background(), aggregateSigned)
 	if err != nil {
 		panic(fmt.Errorf("AnnounceAggregateBondedTransaction returned error: %s", err))
 	}
 	fmt.Printf("%s\n", restTx)
-	fmt.Printf("Response Status Code == %d\n\n", resp.StatusCode)
 	fmt.Printf("Hash: \t\t%v\n", aggregateSigned.Hash)
 	fmt.Printf("Signer: \t%X\n", accOne.KeyPair.PublicKey.Raw)
 }
