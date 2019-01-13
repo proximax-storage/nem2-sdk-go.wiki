@@ -10,8 +10,8 @@ Modify multisig account transaction is used to change properties of a multisig a
         * 0: Add cosignatory.
         * 1: Remove cosignatory.
 ````go
-acc1, err := sdk.NewPublicAccount("6A3C6BA2975BD0C959F54BD2424CC2150C22F4137E1EFC097BBE768615FC36C7", networkType)
-acc2, err := sdk.NewPublicAccount("5AACF12FC96E5A093F52F53F885B28D42349EF377C6DD857963E2DE9CF1F69D4", networkType)
+acc1, err := sdk.NewAccountFromPublicKey("6A3C6BA2975BD0C959F54BD2424CC2150C22F4137E1EFC097BBE768615FC36C7", networkType)
+acc2, err := sdk.NewAccountFromPublicKey("5AACF12FC96E5A093F52F53F885B28D42349EF377C6DD857963E2DE9CF1F69D4", networkType)
 
 modifyMultisigAccount, err := sdk.NewModifyMultisigAccountTransaction(
 	sdk.NewDeadline(time.Hour*1),
@@ -35,12 +35,11 @@ if err != nil {
 }
 
 // Announce transaction
-restTx, resp, err := client.Transaction.Announce(context.Background(), stx)
+restTx, err := client.Transaction.Announce(context.Background(), stx)
 if err != nil {
 	panic(err)
 }
 fmt.Printf("%s\n", restTx)
-fmt.Printf("Response Status Code == %d\n\n", resp.StatusCode)
 fmt.Printf("Hash: \t\t%v\n", stx.Hash)
 fmt.Printf("Signer: \t%X\n\n", acc.KeyPair.PublicKey.Raw)
 ````
