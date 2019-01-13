@@ -24,12 +24,11 @@ func main() {
 	// Generate Id from namespaceName
 	namespaceId, _ := sdk.NewNamespaceIdFromName("nem")
 
-	getMosaicsFromNamespace, resp, err := client.Namespace.GetNamespace(context.Background(), namespaceId)
+	getMosaicsFromNamespace, err := client.Namespace.GetNamespace(context.Background(), namespaceId)
 	if err != nil {
 		fmt.Printf("Namespace.GetNamespace returned error: %s", err)
 		return
 	}
-	fmt.Printf("Response Status Code == %d\n", resp.StatusCode)
 
 	getNamespaceJson, _ := json.MarshalIndent(getMosaicsFromNamespace, "", " ")
 
@@ -41,7 +40,10 @@ func main() {
   * Param dsid - Identifier of the namespace after which we want the transactions to be returned.
   * Param 0 - The number of namespaces to return.
 ```go
-add := &sdk.Address{Address: "SAUUKSFBYHI57KTEXQNJWHOKXITF7T4BXON3GVTJ"}
+add, err := sdk.NewAddressFromRaw("SAUUKSFBYHI57KTEXQNJWHOKXITF7T4BXON3GVTJ")
+if err != nil {
+    panic(err)
+}
 
 getNamespacesFromAccount, resp, err := client.Namespace.GetNamespacesFromAccount(context.Background(), add, "", 0)
 if err != nil {
