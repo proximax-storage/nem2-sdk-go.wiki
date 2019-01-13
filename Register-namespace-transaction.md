@@ -9,11 +9,11 @@ This is done via a **NewRegisterRootNamespaceTransaction()** and **NewRegisterSu
      * **networkType** - The network type.
 ```go
 // Generate Id from namespaceName
-namespaceId, _ := sdk.NewNamespaceIdFromName("newnamespace")
+namespaceName := "newnamespace"
 
 rootNamespace, err := sdk.NewRegisterRootNamespaceTransaction(
 	sdk.NewDeadline(time.Hour*1),
-	namespaceId,
+	namespaceName,
 	big.NewInt(10000),
 	networkType,
 )
@@ -41,7 +41,7 @@ fmt.Printf("Signer: \t%X\n", acc.KeyPair.PublicKey.Raw)
 ```go
 parentNamespace, _ := sdk.NewNamespaceIdFromName("newnamespace")
 
-namespace, _ := sdk.NewNamespaceIdFromName("subnamespace")
+namespace := "subnamespace"
 	
 SubNamespace, err := sdk.NewRegisterSubNamespaceTransaction(
 		sdk.NewDeadline(time.Hour*1),
