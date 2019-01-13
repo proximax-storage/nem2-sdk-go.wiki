@@ -59,10 +59,10 @@ import (
 	"github.com/proximax-storage/nem2-sdk-go/sdk"
 )
 
-func main() {
-	alicePrivateKey := "04dd376196603c44a19fd500492e5de12de9ed353de070a788cb21f210645613"
+const alicePrivateKey = "04dd376196603c44a19fd500492e5de12de9ed353de070a788cb21f210645613"
 
-	aliceAccount, _ := sdk.NewAccount(alicePrivateKey, sdk.MijinTest)
+func main() {
+	aliceAccount, _ := sdk.NewAccountFromPrivateKey(alicePrivateKey, sdk.MijinTest)
 
 	fmt.Printf("Address:\t%v\n", aliceAccount.Address)
 	fmt.Printf("PrivateKey:\t%x\n", aliceAccount.KeyPair.PrivateKey.Raw)
