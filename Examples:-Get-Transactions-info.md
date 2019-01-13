@@ -32,12 +32,11 @@ func main() {
 	// Param Hash - transactionId or transactionHash.
 	// Example transactionId: "5BB4D6E2415CD84B7971BBAA"
 	// Example transactionHash: "C95B61BF128BF8D7ED12B997197F2CC220BF33A19BBCF10C67B22086BED85ED6"
-	getTransaction, resp, err := client.Transaction.GetTransaction(context.Background(), "5BB4D6E2415CD84B7971BBAA")
+	getTransaction, err := client.Transaction.GetTransaction(context.Background(), "5BB4D6E2415CD84B7971BBAA")
 	if err != nil {
 		fmt.Printf("Transaction.GetTransaction returned error: %s", err)
 		return
 	}
-	fmt.Printf("Response Status Code == %d\n", resp.StatusCode)
 	fmt.Printf("%s\n\n", getTransaction.String())
 }
 ```
@@ -53,12 +52,11 @@ TxHash = append(TxHash, "C95B61BF128BF8D7ED12B997197F2CC220BF33A19BBCF10C67B2208
 // Append attachment into transactionHash
 TxHash = append(TxHash, "463FDEC912FC4BA3D84FEC31E8293FAE6D142FC271A71E464FDA563F056A6151")
 
-getTransactions, resp, err := client.Transaction.GetTransactions(context.Background(), TxHash)
+getTransactions, err := client.Transaction.GetTransactions(context.Background(), TxHash)
 if err != nil {
 	fmt.Printf("Transaction.GetTransactions returned error: %s", err)
 	return
 }
-fmt.Printf("Response Status Code == %d\n", resp.StatusCode)
 for _, txInfo := range getTransactions {
 	fmt.Printf("%s\n\n", txInfo.String())
 }
@@ -67,12 +65,11 @@ for _, txInfo := range getTransactions {
   * Param transactionHash.
   * Example transactionHash: "C95B61BF128BF8D7ED12B997197F2CC220BF33A19BBCF10C67B22086BED85ED6"
 ```go
-getTransactionStatus, resp, err := client.Transaction.GetTransactionStatus(context.Background(), "C95B61BF128BF8D7ED12B997197F2CC220BF33A19BBCF10C67B22086BED85ED6")
+getTransactionStatus, err := client.Transaction.GetTransactionStatus(context.Background(), "C95B61BF128BF8D7ED12B997197F2CC220BF33A19BBCF10C67B22086BED85ED6")
 if err != nil {
 	fmt.Printf("Transaction.GetTransactionStatus returned error: %s", err)
 	return
 }
-fmt.Printf("Response Status Code == %d\n", resp.StatusCode)
 fmt.Printf("%s\n\n", getTransactionStatus.String())
 ```
 ### Get an array of transaction statuses for a given set of transactionHash.
@@ -86,12 +83,11 @@ TxHash = append(TxHash, "C95B61BF128BF8D7ED12B997197F2CC220BF33A19BBCF10C67B2208
 // Append attachment into transactionHash
 TxHash = append(TxHash, "463FDEC912FC4BA3D84FEC31E8293FAE6D142FC271A71E464FDA563F056A6151")
 
-getTransactionStatuses, resp, err := client.Transaction.GetTransactionStatuses(context.Background(), TxHash)
+getTransactionStatuses, err := client.Transaction.GetTransactionStatuses(context.Background(), TxHash)
 if err != nil {
 	fmt.Printf("Transaction.GetTransactionStatuses returned error: %s", err)
 	return
 }
-fmt.Printf("Response Status Code == %d\n", resp.StatusCode)
 for _, txStatus := range getTransactionStatuses {
 	fmt.Printf("%s\n\n", txStatus.String())
 }
