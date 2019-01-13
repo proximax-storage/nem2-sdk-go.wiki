@@ -15,7 +15,7 @@
 ```go
 namespace, _ := sdk.NewNamespaceIdFromName("newnamespace")
 	
-mosaic, _ := sdk.NewMosaicIdFromName("newnamespace:mymosaic")
+mosaic := "mymosaic"
 
 mosaicDefinition, err := sdk.NewMosaicDefinitionTransaction(
 	sdk.NewDeadline(time.Hour*1),
@@ -35,12 +35,11 @@ if err != nil {
 }
 
 // Announce transaction
-restTx, resp, err := client.Transaction.Announce(context.Background(), stx)
+restTx, err := client.Transaction.Announce(context.Background(), stx)
 if err != nil {
 	panic(err)
 }
 fmt.Printf("%s\n", restTx)
-fmt.Printf("Response Status Code == %d\n\n", resp.StatusCode)
 fmt.Printf("Hash: \t\t%v\n", stx.Hash)
 fmt.Printf("Signer: \t%X\n\n", acc.KeyPair.PublicKey.Raw)
 ````
