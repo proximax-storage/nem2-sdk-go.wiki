@@ -30,16 +30,15 @@ func main() {
 
         // Create a Mosaic identifier.
 	// Example Mosaic identifier: "nem:xem"
-        mosaicId, _ := sdk.NewMosaicIdFromName("nem:xem")
+        mosaicId, _ := sdk.NewMosaicIdFromFullName("nem:xem")
 
 	// Get mosaic information.
-	getMosaic, resp, err := client.Mosaic.GetMosaic(context.Background(), mosaicId)
+	getMosaic, err := client.Mosaic.GetMosaic(context.Background(), mosaicId)
 	if err != nil {
 		fmt.Printf("Mosaic.GetMosaic returned error: %s", err)
 		return
 	}
 	getMosaicJson, _ := json.MarshalIndent(getMosaic, "", " ")
-	fmt.Printf("Response Status Code == %d\n", resp.StatusCode)
 	fmt.Printf("%s\n\n", string(getMosaicJson))
 }
 ```
@@ -47,44 +46,42 @@ func main() {
   * Param mosaics - A MosaicIds struct.
 ```go
 // Create the Mosaics identifier.
-xpxMosaicId, _ := sdk.NewMosaicIdFromName("proximax:xpx")
-xemMosaicId, _ := sdk.NewMosaicIdFromName("nem:xem")
+xpxMosaicId, _ := sdk.NewMosaicIdFromFullName("proximax:xpx")
+xemMosaicId, _ := sdk.NewMosaicIdFromFullName("nem:xem")
 
-var mosaics sdk.MosaicIds
+var mosaics []*sdk.MosaicId
 // Append attachment into Mosaics
-mosaics.MosaicIds = append(mosaics.MosaicIds, xpxMosaicId)
+mosaics = append(mosaics, xpxMosaicId)
 // Append attachment into Mosaics
-mosaics.MosaicIds = append(mosaics.MosaicIds, xemMosaicId)
+mosaics = append(mosaics, xemMosaicId)
 
-getMosaics, resp, err := client.Mosaic.GetMosaics(context.Background(), mosaics)
+getMosaics, err := client.Mosaic.GetMosaics(context.Background(), mosaics)
 if err != nil {
 	fmt.Printf("Mosaic.GetMosaics returned error: %s", err)
 	return
 }
 getMosaicsJson, _ := json.MarshalIndent(getMosaics, "", " ")
-fmt.Printf("Response Status Code == %d\n", resp.StatusCode)
 fmt.Printf("%s\n\n", string(getMosaicsJson))
 ```
 ### Get readable names for a set of mosaics.
  * Param mosaics - A MosaicIds struct.
 ```go
 // Create the Mosaics identifier.
-xpxMosaicId, _ := sdk.NewMosaicIdFromName("proximax:xpx")
-xemMosaicId, _ := sdk.NewMosaicIdFromName("nem:xem")
+xpxMosaicId, _ := sdk.NewMosaicIdFromFullName("proximax:xpx")
+xemMosaicId, _ := sdk.NewMosaicIdFromFullName("nem:xem")
 
-var mosaics sdk.MosaicIds
+var mosaics []*sdk.MosaicId
 // Append attachment into Mosaics
-mosaics.MosaicIds = append(mosaics.MosaicIds, xpxMosaicId)
+mosaics = append(mosaics, xpxMosaicId)
 // Append attachment into Mosaics
-mosaics.MosaicIds = append(mosaics.MosaicIds, xemMosaicId)
+mosaics = append(mosaics, xemMosaicId)
 	
-getMosaicNames, resp, err := client.Mosaic.GetMosaicNames(context.Background(), mosaics)
+getMosaicNames, err := client.Mosaic.GetMosaicNames(context.Background(), mosaics)
 if err != nil {
 	fmt.Printf("Mosaic.GetMosaicNames returned error: %s", err)
 	return
 }
 getMosaicNamesJson, _ := json.MarshalIndent(getMosaicNames, "", " ")
-fmt.Printf("Response Status Code == %d\n", resp.StatusCode)
 fmt.Printf("%s\n\n", string(getMosaicNamesJson))
 ```
 ### Get an array of MosaicInfo from mosaics created under provided namespace.
@@ -95,13 +92,12 @@ if left empty, all the masaic related to the Namespace identifier will be return
 ```go
 namespaceId, _ := sdk.NewNamespaceIdFromName("nem")
 
-getMosaicsFromNamespace, resp, err := client.Mosaic.GetMosaicsFromNamespace(context.Background(), namespaceId, nil, 0)
+getMosaicsFromNamespace, err := client.Mosaic.GetMosaicsFromNamespace(context.Background(), namespaceId, 0)
 if err != nil {
 	fmt.Printf("Mosaic.GetMosaicsFromNamespace returned error: %s", err)
 	return
 }
 
-fmt.Printf("Response Status Code == %d\n", resp.StatusCode)
 for _, m := range getMosaicsFromNamespace {
 	getMosaicsFromNamespaceJson, _ := json.MarshalIndent(m, "", " ")
 	fmt.Printf("%s\n\n", string(getMosaicsFromNamespaceJson))
