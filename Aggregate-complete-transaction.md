@@ -55,7 +55,7 @@ func main() {
 		// The address of the recipient account.
 		sdk.NewAddress("SCW2KXPU3MCFUASDJAWFPOYYXQHFX76ESSX4QXDN", networkType),
 		// The array of mosaic to be sent.
-		sdk.Mosaics{sdk.Xem(10)},
+		[]*sdk.Mosaic{sdk.Xem(10)},
 		// The transaction message of 1024 characters.
 		sdk.NewPlainMessage(""),
 		networkType,
@@ -67,7 +67,7 @@ func main() {
 	    // The address of the recipient account.
 		sdk.NewAddress("SCTJXIHO62UZDNA3A3RHQUXP3EWXMCUGWSJAV2CM", networkType),
 	    // The array of mosaic to be sent.
-		sdk.Mosaics{sdk.Xem(10)},
+		[]*sdk.Mosaic{sdk.Xem(10)},
 	    // The transaction message of 1024 characters.
 		sdk.NewPlainMessage(""),
 		networkType,
@@ -90,12 +90,11 @@ func main() {
 	}
 
 	// Announce transaction
-	restTx, resp, err := client.Transaction.Announce(context.Background(), stx)
+	restTx, err := client.Transaction.Announce(context.Background(), stx)
 	if err != nil {
 		panic(err)
 	}
 	fmt.Printf("%s\n", restTx)
-	fmt.Printf("Response Status Code == %d\n\n", resp.StatusCode)
 	fmt.Printf("Hash: \t\t%v\n", stx.Hash)
 	fmt.Printf("Signer: \t%X\n", acc.KeyPair.PublicKey.Raw)
 }
