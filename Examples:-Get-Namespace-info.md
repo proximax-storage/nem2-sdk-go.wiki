@@ -45,30 +45,25 @@ if err != nil {
     panic(err)
 }
 
-getNamespacesFromAccount, resp, err := client.Namespace.GetNamespacesFromAccount(context.Background(), add, "", 0)
+getNamespacesFromAccount, err := client.Namespace.GetNamespacesFromAccount(context.Background(), add, nil, 0)
 if err != nil {
 	fmt.Printf("Namespace.GetNamespacesFromAccount returned error: %s", err)
 	return
 }
-fmt.Printf("Response Status Code == %d\n", resp.StatusCode)
 getNamespacesFromAccountJson, _ := json.MarshalIndent(getNamespacesFromAccount, "", " ")
 fmt.Printf("%s\n\n", string(getNamespacesFromAccountJson))
 ```
 ### Get readable names for a set of namespaces.
 ```go
+var NamespaceIDs []*sdk.NamespaceId
 namespaceId, _ := sdk.NewNamespaceIdFromName("nem")
-NamespaceIDs := sdk.NamespaceIds{
-	List: []*sdk.NamespaceId{
-		namespaceId,
-	},
-}
+NamespaceIDs = append(NamespaceIDs, namespaceId)
 
-getNamespaceNames, resp, err := client.Namespace.GetNamespaceNames(context.Background(), NamespaceIDs)
+getNamespaceNames, err := client.Namespace.GetNamespaceNames(context.Background(), NamespaceIDs)
 if err != nil {
 	fmt.Printf("Namespace.GetNamespaceNames returned error: %s", err)
 	return
 }
-fmt.Printf("Response Status Code == %d\n", resp.StatusCode)
 getNamespaceNamesJson, _ := json.MarshalIndent(getNamespaceNames, "", " ")
 fmt.Printf("%s\n\n", string(getNamespaceNamesJson))
 ```
@@ -79,24 +74,19 @@ fmt.Printf("%s\n\n", string(getNamespaceNamesJson))
 ```go
 var Addresses []*sdk.Address
 
-aliceAddress := &sdk.Address{Type: sdk.MijinTest, Address: "SCFWMP2M2HP43KJYGOBDVQ3SKX3Q6HFH6HZZ6DNR"}
+aliceAddress, _ := sdk.NewAddressFromRaw("SCFWMP2M2HP43KJYGOBDVQ3SKX3Q6HFH6HZZ6DNR")
 
-carolAddress := &sdk.Address{Type: sdk.MijinTest, Address: "SAUUKSFBYHI57KTEXQNJWHOKXITF7T4BXON3GVTJ"}
+carolAddress, _ := sdk.NewAddressFromRaw("SAUUKSFBYHI57KTEXQNJWHOKXITF7T4BXON3GVTJ")
 
 Addresses = append(Addresses, aliceAddress)
 
 Addresses = append(Addresses, carolAddress)
 
-adds := &sdk.Addresses{
-	List: Addresses,
-}
-
-getNamespacesFromAccounts, resp, err := client.Namespace.GetNamespacesFromAccounts(context.Background(), adds, "", 0)
+getNamespacesFromAccounts, err := client.Namespace.GetNamespacesFromAccounts(context.Background(), adds, nil, 0)
 if err != nil {
 	fmt.Printf("Namespace.getNamespacesFromAccounts returned error: %s", err)
 	return
 }
-fmt.Printf("Response Status Code == %d\n", resp.StatusCode)
 getNamespacesFromAccountsJson, _ := json.MarshalIndent(getNamespacesFromAccounts, "", " ")
 fmt.Printf("%s\n\n", string(getNamespacesFromAccountsJson))
 ```
