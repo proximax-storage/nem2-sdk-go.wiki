@@ -99,12 +99,11 @@ func main() {
 
 	// Get AccountsInfo for different accounts.
 	// Param adds - slice of Address.
-	accountsInfo, resp, err := client.Account.GetAccountsInfo(context.Background(), adds)
+	accountsInfo, err := client.Account.GetAccountsInfo(context.Background(), adds)
 	if err != nil {
 		fmt.Printf("Account.GetAccountsInfo returned error: %s", err)
 		return
 	}
-	fmt.Printf("Response Status Code == %d\n", resp.StatusCode)
 	for _, accInfo := range accountsInfo {
 		fmt.Printf("%s\n", accInfo.String())
 		fmt.Println("---------------------------")
